@@ -1,5 +1,3 @@
-#Rationale
-
 ## Goals
 
 The overall goal is to provide infrastructural support for developing apps with Om targeting React Native on iOS (allowing for Android in the future).
