@@ -25,7 +25,7 @@ Of these options going with plain Apache HttpComponent will likely provide the l
 
 ### Server
 
-GCDWebServer is a GCD based WebServer that ships with WebDAV support. It is installable by CocoaPods. The project seems active and well maintained and my experience with it so far has been positive. It just works as advertised.
+GCDWebServer is a GCD based WebServer that ships with WebDAV support. It is installable via CocoaPods. The project seems active and well maintained and my experience with it so far has been positive. It just works as advertised.
 
 ## Bonjour (MDNS)
 
