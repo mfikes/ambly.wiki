@@ -17,7 +17,7 @@ There are many possible routes to go with WebDAV clients. I've looked at Apache 
 * Jackrabbit is far too wide in scope (a compliant JCR implementation)
 * Sardine is small and written over Apache HttpComponent, but an extra dependency
 * Milton has licensing issues
-* http-kit, has no dependencies but this a liability more than a benefit
+* http-kit, has no dependencies but this is a liability more than a benefit
 * clj-http has numerous dependencies, also written over Apache HttpComponent
 * Apache HttpComponent is simple, well maintained and we only need a small bit of functionality
 
