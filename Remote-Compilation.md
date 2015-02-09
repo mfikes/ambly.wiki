@@ -38,4 +38,4 @@ With Goby, here is what I experience: I compile with `:whitespace` and the resul
 
 The bit I'm noodling on is how to get the REPL to know about new stuff that may have been compiled and sent to the app via WebDAV. Let's say you define a new function and it makes it's way into the app via JS pushed via WebDAV. You would like to then be able to call this new function from the REPL. I think this boils down to something related to analysis in the REPL. 
 
-I'm gonna learn more about `:reload` and `:reload-all`. I've heard of them but have no experience.
+I'm gonna learn more about `:reload` and `:reload-all`. I've heard of them but have no experience. I think this was core to an explanation Craig Andera gave at our group for his workflow involving Sierra's Component. I still want to understand it, vs the style that Figwheel offers.
