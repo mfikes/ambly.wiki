@@ -14,12 +14,12 @@ The ClojureScript compiler compiles to `:output-dir` in only a few key places. T
 
 There are many possible routes to go with WebDAV clients. I've looked at Apache Jackrabbit, Sardine, Milton, http-kit, clj-http, and Apache HttpComponent.
 
-    * Jackrabbit is far too wide in scope (a compliant JCR implementation)
-    * Sardine is small and written over Apache HttpComponent, but an extra dependency
-    * Milton has licensing issues
-    * http-kit, has no dependencies but this a liability more than a benefit
-    * clj-http has numerous dependencies, also written over Apache HttpComponent
-    * Apache HttpComponent is simple, well maintained and we only need a small bit of functionality
+* Jackrabbit is far too wide in scope (a compliant JCR implementation)
+* Sardine is small and written over Apache HttpComponent, but an extra dependency
+* Milton has licensing issues
+* http-kit, has no dependencies but this a liability more than a benefit
+* clj-http has numerous dependencies, also written over Apache HttpComponent
+* Apache HttpComponent is simple, well maintained and we only need a small bit of functionality
 
 Of these options going with plain Apache HttpComponent will likely provide the least amount of hassle in the long run.
 
