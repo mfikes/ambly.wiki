@@ -37,3 +37,5 @@ By leveraging MDNS (aka ZeroConf/Bonjour) we can make the REPL workflow likely b
 With Goby, here is what I experience: I compile with `:whitespace` and the resulting single `.js` file is bundled with the app and the app launches. Then I connect with Weasel and Weasel analyzes the source. (If you comment out that analysis step in Weasel, things still work but you get warnings if you refer to things that exist in your codebase.) Of course, in this simple setup, if you revise and recompile anything in your project, this produces a new `.js` file that the app knows nothing about. So, with Weasel and Goby, I end up sending new function definitions to the app via the REPL.
 
 The bit I'm noodling on is how to get the REPL to know about new stuff that may have been compiled and sent to the app via WebDAV. Let's say you define a new function and it makes it's way into the app via JS pushed via WebDAV. You would like to then be able to call this new function from the REPL. I think this boils down to something related to analysis in the REPL. 
+
+I'm gonna learn more about `:reload` and `:reload-all`. I've heard of them but have no experience.
