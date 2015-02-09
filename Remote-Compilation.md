@@ -8,7 +8,7 @@ However this leave's the open question, what happens when you connect a REPL to 
 
 ## WebDAV
 
-The ClojureScript compiler compiled to `:output-dir` in only a few key places. There is in fact no requirement that `:output-dir` be local to the development machine. `:output-dir` could in fact be a WebDAV server running on the device itself. When connecting a REPL to the running application we could use `PROPFIND` to get the current directory structure. Once we have that we can treat the WebDAV server as a simple remote file system - instead of worrying about synchronization between local compiled state and remote compiled state, we can simply read everything off the device - source maps, analysis caches, etc. When compilation is trigger we can simply `PUT` and so on.
+The ClojureScript compiler compiles to `:output-dir` in only a few key places. There is in fact no requirement that `:output-dir` be local to the development machine. `:output-dir` could in fact be a WebDAV server running on the device itself. When connecting a REPL to the running application we could use `PROPFIND` to get the current directory structure. Once we have that we can treat the WebDAV server as a simple remote file system - instead of worrying about synchronization between local compiled state and remote compiled state, we can simply read everything off the device - source maps, analysis caches, etc. When compilation is trigger we can simply `PUT` and so on.
 
 ### Client
 
