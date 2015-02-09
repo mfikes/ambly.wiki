@@ -29,4 +29,4 @@ GCDWebServer is a GCD based WebServer that ships with WebDAV support. It is inst
 
 ## Bonjour (MDNS)
 
-By leveraging MDNS (aka ZeroConf/Bonjour) we can make the REPL workflow likely better than the one offered by regular ClojureScript REPLs. MDNS would allow to automatically connect both the REPL as well as the WebDAV connection.
+By leveraging MDNS (aka ZeroConf/Bonjour) we can make the REPL workflow likely better than the one offered by regular ClojureScript REPLs. MDNS would allow us to automatically connect both the REPL as well as the WebDAV connection.
