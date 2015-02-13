@@ -24,6 +24,7 @@ rlwrap lein trampoline run -m clojure.main
 
 (repl/repl* (jsc/repl-env :host "Mikes-iPod-touch.local")
     {:output-dir "/Volumes/Mikes-iPod-touch.local"
+   :optimizations :none
    :cache-analysis true
    :source-map true})
 ```
