@@ -1,3 +1,7 @@
+```
+rlwrap lein trampoline run -m clojure.main
+```
+
 ```clojure
 (require
   '[cljs.repl :as repl]
