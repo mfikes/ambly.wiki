@@ -15,3 +15,11 @@ $ rm -rf out/
 $ ln -s /Volumes/10.0.1.6 out
 ```
  
+When launching the REPL, add an extra option key-value to tell it your device IP
+
+```clojure
+(repl/repl* (jsc/repl-env :host "10.0.1.6")
+    {:output-dir "out"
+   :cache-analysis true
+   :source-map true})
+```
