@@ -15,7 +15,7 @@ $ rm -rf out/
 $ ln -s /Volumes/10.0.1.6 out
 ```
 
-Edit `ABYContextManager.m` to set the `outputDir` to match `/Volumes/10.0.1.6`, and change the `#if 0` to `#if 1`.
+In `ABYContextManager.m` edit `setUpRequire` to set the `outputDir` to match `/Volumes/10.0.1.6`, and change the `#if 0` to `#if 1`.
 
 When launching the REPL, add an extra option key-value to tell it your device IP
 
