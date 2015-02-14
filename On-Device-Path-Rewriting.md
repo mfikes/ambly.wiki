@@ -23,3 +23,5 @@ So, when the compiler writes to `:output-dir`, in our example,
 actually gets written as the following file on the device
 
 `/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents/cljs/core.js`
+
+When processing `require('/Volumes/Mikes-iPod-touch.local/cljs/core.js')`, the code goes ahead and tells to JSC that the file URL is `file:///Volumes/Mikes-iPod-touch.local/cljs/core.js`. This is great for exception stack trace mapping.
