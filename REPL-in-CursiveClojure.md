@@ -22,7 +22,7 @@ You can run Ambly in CursiveClojure by doing the following:
   :source-map true)
 ```
 
-Note that you can also establish a REPL to your device by composing in the appropriate bits into that last form.
+Note that you can also establish a REPL to your device by composing in [the appropriate bits](https://github.com/omcljs/ambly/wiki/On-Device-REPL) into that last form.
 
 ```clojure
 (cemerick.piggieback/cljs-repl
