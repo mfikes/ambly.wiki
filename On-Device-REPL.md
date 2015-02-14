@@ -11,7 +11,7 @@ On your Mac, mount that WebDav server using Finder. Go > Connect to Server &hell
 
 In `ABYContextManager.m` edit `setUpRequire` to set the `outputDir` to match `/Volumes/Mikes-iPod-touch.local` (note the lack of trailing slash), and change the `#if 0` to `#if 1`.
 
-When launching the REPL, add an extra option key-value to tell it your device IP, and specify the mount point as `:output-dir`:
+When launching the REPL, add an extra option key-value to tell it your device `:host` address, and specify the mount point as `:output-dir`:
 
 ```
 rlwrap lein trampoline run -m clojure.main
