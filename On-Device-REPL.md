@@ -9,7 +9,7 @@ In Xcode, launch the app on your device so you can see its Bonjour address (wher
 
 On your Mac, mount that WebDav server using Finder. Go > Connect to Server &hellip; Put the WebDav endpoint into the Server Address field (in this case `http://Mikes-iPod-touch.local/`). Connect as Guest.
 
-In `ABYContextManager.m` edit `setUpRequire` to set the `outputDir` to match `/Volumes/Mikes-iPod-touch.local`, and change the `#if 0` to `#if 1`.
+In `ABYContextManager.m` edit `setUpRequire` to set the `outputDir` to match `/Volumes/Mikes-iPod-touch.local` (note the lack of trailing slash), and change the `#if 0` to `#if 1`.
 
 When launching the REPL, add an extra option key-value to tell it your device IP, and specify the mount point as `:output-dir`:
 
