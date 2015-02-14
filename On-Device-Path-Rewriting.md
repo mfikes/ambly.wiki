@@ -1,4 +1,4 @@
-On the Mac, output directory can really be anywhere. It is often 'out', interpreted to be relative to the project root. But, recently with playing around with WebDAV, we found it useful to set to a fully qualified path like
+On the Mac, output directory can really be configured to be anywhere. It is often 'out', interpreted to be relative to the project root. But, recently with playing around with WebDAV, we found it useful to set to a fully qualified path like
 
 `/Volumes/Mikes-iPod-touch.local`
 
