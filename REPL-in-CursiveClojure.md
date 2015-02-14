@@ -22,7 +22,7 @@ You can run Ambly in CusriveClojure by doing the following:
   :source-map true)
 ```
 
-Note that you can also establish a REPL to your device by composing in the appropriate bits:
+Note that you can also establish a REPL to your device by composing in the appropriate bits into that last form.
 
 ```clojure
 (cemerick.piggieback/cljs-repl
@@ -32,3 +32,5 @@ Note that you can also establish a REPL to your device by composing in the appro
   :cache-analysis true
   :source-map true)
 ```
+
+Note that CursiveClojure "Load file in REPL" and "Sync files in REPL" will work by sending forms to the device across the TCP connection. Instead, you can consider `(require ... :reload)` and `(require ... :reload-all)` as alternatives which rely on the compiler infrastructure to instead have the simulator/device side automatically load JS files from the compiler output directory.
