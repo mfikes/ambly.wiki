@@ -31,3 +31,5 @@ But, Ambly needs to actually read the JS source text from `/private/var/mobile/C
 So, the current hack is to strip `/Volumes/Mikes-iPod-touch.local` off the front of the required path and to prefix the result with `/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents`.
 
 In symbolic terms, we strip off the original `:output-dir` and replace it with `NSDocumentDirectory`, with the challenge being that Ambly doesn't currently know what `:output-dir` is.
+
+In the future, with CLJS-910, perhaps `:output-dir` would become a WebDAV URL or some other non-simple representation (Bonjour device ID even?)
