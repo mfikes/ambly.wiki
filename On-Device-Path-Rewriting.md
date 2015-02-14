@@ -25,3 +25,9 @@ actually gets written as the following file on the device
 `/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents/cljs/core.js`
 
 When processing `require('/Volumes/Mikes-iPod-touch.local/cljs/core.js')`, the code goes ahead and tells to JSC that the file URL is `file:///Volumes/Mikes-iPod-touch.local/cljs/core.js`. This is great for exception stack trace mapping.
+
+But, Ambly needs to actually read the JS source text from `/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents/cljs/core.js` and pass the resulting `NSString` to JSC.
+
+So, the current hack is to strip `/Volumes/Mikes-iPod-touch.local` off the front of the required path and to prefix the result with `/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents`.
+
+In symbolic terms, we strip off the original `:output-dir` and replace it with `NSDocumentDirectory`, with the challenge being that Ambly doesn't currently know what `:output-dir` is.
