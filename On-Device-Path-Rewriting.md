@@ -10,4 +10,16 @@ When a `require` is issued, the above fully-qualified path comes into play. This
 
 On the device, we must store files somewhere in the application sandbox. Currently the Ambly code is stashing stuff in `NSDocumentDirectory`. (As an aside, we will probably want to make this configurable, as this directory is the one that you see in iTunes if file sharing is enabled for an app. One recommended place by Apple is a `"Private Documents"` directory under `NSLibraryDirectory`, so Ambly could write into a special subdirectory of that one.)
 
+Ambly currently gets the fully-qualified path to the `NSDocumentDirectory`, an example of this being:
+
+`/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents/` (not sure about trailing slash)
+
+This directory is passed to `GCDWebDAVServer`.
+
+So, when the compiler writes to `:output-dir`, in our example,
+
+`/Volumes/Mikes-iPod-touch.local/cljs/core.js` 
+
+actually gets written as the following file on the device
+
 `/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents/cljs/core.js`
