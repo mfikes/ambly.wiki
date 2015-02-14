@@ -6,6 +6,7 @@ an example file written in there might be
 
 `/Volumes/Mikes-iPod-touch.local/cljs/core.js`
 
-When a `require` is issued, the above fully-qualified path comes into play.
+When a `require` is issued, the above fully-qualified path comes into play. This is clearly caused by `setup` using `output-dir` / `root-path`, in all of the expressions that involve `require`, especially in the definition of `CLOSURE_IMPORT_SCRIPT`. But, it is not clear to me if this is the _only_ place where these fully-qualified paths are formed and funneled into `require`.
+
 
 `/private/var/mobile/Containers/Data/Application/A3C9B969-ADB6-435A-967E-EB79E858CF23/Documents/cljs/core.js`
