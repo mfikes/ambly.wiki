@@ -38,11 +38,11 @@ In the future, with CLJS-910, perhaps `:output-dir` would become a WebDAV URL or
 
 # Solutions
 
-## Have the Ambly REPL Mac side send `:output-dir` to the iOS side
+### Have the Ambly REPL Mac side send `:output-dir` to the iOS side
 
 It would have to do this early in `-setup`. Would appear to solve the problem.
 
-## Work in terms of relative paths
+### Work in terms of relative paths
 
 If everything was in terms of paths relative to `:output-dir`, then the actual `:output-dir` could vary between the Mac side and iOS side. 
 
@@ -50,6 +50,6 @@ In this solution, a require would look like `require('cljs/core.js')`, and on th
 
 While this seems clean, it seems like it could break things (source mapping would have to be dealt with, but I'm worried about other paths floating around).
 
-## Pass something back out of the REPL environment
+### Pass something back out of the REPL environment
 
 The ClojureScript compiler can take the results of `-setup` and merge it back into the larger environment. This capability could lead to an even cleaner solution. (I haven't thought of one yet, but I like the flexibility it allows when trying to design one.)
