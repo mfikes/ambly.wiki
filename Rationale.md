@@ -18,3 +18,5 @@ The motivations for building something like Ambly include:
 * Tighter integration, making the end-to-end development experience seamless.
 
 Ambly wouldn't be _required_ for Om targeting React Native, but it is a good piece of dedicated infrastructure where dev tooling needs can be addressed to help achieve the overall goals.
+
+Additionally, Ambly has potential use for any ClojureScript programmer who wants to target iOS.
