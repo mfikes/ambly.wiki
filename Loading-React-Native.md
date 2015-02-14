@@ -1,3 +1,5 @@
+Some quick notes on loading React Native JS dependency. WIP.
+
 ```
 rlwrap lein trampoline run -m clojure.main
 ```
