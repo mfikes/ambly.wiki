@@ -7,3 +7,7 @@ If Facebook revises `RCTRootView` to honor `[RCTRootView setExecutor:]`, then th
 Alternatively, `executor` is a property on `RCTRootView`. Perhaps its value can be read, cast to `RCTContextExecutor`, but the `JSGlobalContextRef` held inside as an implementation detail.
 
 The other, more drastic option is for an app to extend or completely replace `RCTRootView` with its own implementation that provides the needed hooks.
+
+*UPDATE*
+
+`RCTRootView` now lets you specify the class of the `RCTJavaScriptExecutor` to use. This lets you override the default of `RCTContextExecutor`.
