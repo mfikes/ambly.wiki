@@ -1,0 +1,31 @@
+Goal is to, when starting REPL, allow users to pick device to connect to.
+
+```
+orion:~ mfikes$ dns-sd -B _http._tcp .
+Browsing for _http._tcp
+DATE: ---Mon 16 Feb 2015---
+ 8:41:12.285  ...STARTING...
+Timestamp     A/R    Flags  if Domain               Service Type         Instance Name
+ 8:41:12.286  Add        3   6 local.               _http._tcp.          Ambly WebDAV Server on Mike’s Light Grey iPad
+ 8:41:12.286  Add        3   6 local.               _http._tcp.          Ambly WebDAV Server on iPhone Simulator
+ 8:41:12.286  Add        3   6 local.               _http._tcp.          Ambly WebDAV Server on Mike's iPod touch
+ 8:41:12.286  Add        3   6 local.               _http._tcp.          Living Room
+ 8:41:12.286  Add        3   9 local.               _http._tcp.          Ambly WebDAV Server on iPhone Simulator
+ 8:41:12.286  Add        2  10 local.               _http._tcp.          Ambly WebDAV Server on iPhone Simulator
+```
+
+
+# Mounting
+
+(Only needed unless ClojureScript compiler talks WebDAV directly).
+
+```
+$ mkdir /Volumes/Ambly-Mikes-Light-Grey-iPad
+$ mount_webdav http://Mikes-Light-Grey-iPad.local:8080/ /Volumes/Ambly-Mikes-Light-Grey-iPad
+```
+
+and later
+
+```
+umount /Volumes/Ambly-Mikes-Light-Grey-iPad
+```
