@@ -16,6 +16,15 @@ Timestamp     A/R    Flags  if Domain               Service Type         Instanc
  8:41:12.286  Add        2  10 local.               _http._tcp.          Ambly WebDAV Server on iPhone Simulator
 ```
 
+### Getting Connection info
+
+```
+orion:~ mfikes$ dns-sd -L AmblyServer _http._tcp .
+Lookup AmblyServer._http._tcp.local
+DATE: ---Mon 16 Feb 2015---
+ 8:10:24.278  ...STARTING...
+ 8:10:24.279  AmblyServer._http._tcp.local. can be reached at Mikes-Light-Grey-iPad.local.:8080 (interface 6) Flags: 2
+```
 
 # Command-Line Mounting of WebDAV
 
