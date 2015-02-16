@@ -1,5 +1,7 @@
 Goal is to, when starting REPL, allow users to pick device to connect to.
 
+# Browsing
+
 ```
 orion:~ mfikes$ dns-sd -B _http._tcp .
 Browsing for _http._tcp
