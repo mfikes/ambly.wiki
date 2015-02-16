@@ -47,3 +47,7 @@ When the REPL starts, present list of discovered Ambly endpoints, and let user p
 
   Choose target to connect to: _
 ```
+
+Then the REPL manually sets up the mount point (until / if ClojureScript support WebDAV as `:output-dir`).
+
+The REPL sets `:host` and `:output-dir` based on user's choice, and returns the `{:merge ...}` construct needed to communicate `:output-dir` back out to to the compiler environment.
