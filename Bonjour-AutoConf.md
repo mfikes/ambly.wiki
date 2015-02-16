@@ -70,27 +70,23 @@ Use the command-line to unmount the WebDAV share.
 
 # Bonjour Client Library
 
-Looks like the Apple stuff isn't available:
+```clojure
+(com.apple.dnssd.DNSSD/browse "_http._tcp" 
+  (reify com.apple.dnssd.BrowseListener 
+    (serviceFound [this browser flags if-index service-name reg-type domain] 
+      (println "service found")
+      (prn browser flags if-index service-name reg-type domain)) 
+    (serviceLost [this browser flags if-index service-name reg-type domain] 
+      (println "service lost")
+      (prn browser flags if-index service-name reg-type domain))))
+```
 
-```
-user=> (com.apple.dnssd.DNSSD/browse "_example._tcp" nil)
-#
-# A fatal error has been detected by the Java Runtime Environment:
-#
-#  SIGSEGV (0xb) at pc=0x000000011050057b, pid=10121, tid=37635
-#
-# JRE version: Java(TM) SE Runtime Environment (7.0_71-b14) (build 1.7.0_71-b14)
-# Java VM: Java HotSpot(TM) 64-Bit Server VM (24.71-b01 mixed mode bsd-amd64 compressed oops)
-# Problematic frame:
-# V  [libjvm.dylib+0x30057b]  jni_GetObjectClass+0x65
-#
-# Failed to write core dump. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
-#
-# An error report file with more information is saved as:
-# /Users/mfikes/hs_err_pid10121.log
-#
-# If you would like to submit a bug report, please visit:
-#   http://bugreport.sun.com/bugreport/crash.jsp
-#
-/usr/local/bin/lein: line 365: 10121 Abort trap: 6           "$LEIN_JAVA_CMD" "${BOOTCLASSPATH[@]}" -Dfile.encoding=UTF-8 -Dmaven.wagon.http.ssl.easy=false -Dmaven.wagon.rto=10000 $LEIN_JVM_OPTS -Dleiningen.original.pwd="$ORIGINAL_PWD" -Dleiningen.script="$SCRIPT" -classpath "$CLASSPATH" clojure.main -m leiningen.core.main "$@"
-```
+service found
+=> #<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c>
+#<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c> 3 6 "Living Room" "_http._tcp." "local."
+service found
+#<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c> 3 6 "Ambly WebDAV Server on iPhone Simulator" "_http._tcp." "local."
+service found
+#<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c> 3 9 "Ambly WebDAV Server on iPhone Simulator" "_http._tcp." "local."
+service found
+#<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c> 2 10 "Ambly WebDAV Server on iPhone Simulator" "_http._tcp." "local."
