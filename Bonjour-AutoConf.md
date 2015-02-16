@@ -37,3 +37,13 @@ umount /Volumes/Ambly-Mikes-Light-Grey-iPad
 Use some Java Bonjour browsing library.
 
 `com.apple.dnssd` is mentioned [here](http://www.onjava.com/pub/a/onjava/excerpt/bonjour_ch08/)
+
+When the REPL starts, present list of discovered Ambly endpoints, and let user pick one.
+
+```
+  [1] Mike’s Light Grey iPad
+  [2] Mike's iPod touch
+  [3] iPhone Simulator
+
+  Choose target to connect to: _
+```
