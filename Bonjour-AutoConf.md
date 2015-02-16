@@ -1,6 +1,6 @@
 Goal is to, when starting REPL, allow users to pick device to connect to.
 
-# Browsing Example
+## Browsing Example
 
 ```
 orion:~ mfikes$ dns-sd -B _http._tcp .
@@ -26,7 +26,7 @@ DATE: ---Mon 16 Feb 2015---
  8:10:24.279  AmblyServer._http._tcp.local. can be reached at Mikes-Light-Grey-iPad.local.:8080 (interface 6) Flags: 2
 ```
 
-# Command-Line Mounting of WebDAV
+## Command-Line Mounting of WebDAV
 
 (Only needed unless ClojureScript compiler talks WebDAV directly).
 
