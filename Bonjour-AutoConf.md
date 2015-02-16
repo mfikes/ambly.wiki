@@ -31,3 +31,9 @@ and later
 ```
 umount /Volumes/Ambly-Mikes-Light-Grey-iPad
 ```
+
+# Design
+
+Use some Java Bonjour browsing library.
+
+`com.apple.dnssd` is mentioned [here](http://www.onjava.com/pub/a/onjava/excerpt/bonjour_ch08/)
