@@ -50,6 +50,8 @@ In this solution, a require would look like `require('cljs/core.js')`, and on th
 
 While this seems clean, it seems like it could break things (source mapping would have to be dealt with, but I'm worried about other paths floating around).
 
+*UPDATE* This method appears to work without problem. I've pushed in changes to make it work this way to see if we are happy with it.
+
 ### Pass something back out of the REPL environment
 
 The ClojureScript compiler can take the results of `-setup` and merge it back into the larger environment. This capability could lead to an even cleaner solution. (I haven't thought of one yet, but I like the flexibility it allows when trying to design one.)
