@@ -54,6 +54,6 @@ Then the REPL manually sets up the mount point (until / if ClojureScript support
 
 The REPL sets `:host` and `:output-dir` based on user's choice, and returns the `{:merge ...}` construct needed to communicate `:output-dir` back out to to the compiler environment.
 
-## Inside of -teardown
+## Inside of -tear-down
 
 Use the command-line to unmount the WebDAV share.
