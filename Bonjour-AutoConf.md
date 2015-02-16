@@ -17,7 +17,7 @@ Timestamp     A/R    Flags  if Domain               Service Type         Instanc
 ```
 
 
-# Mounting
+# Command-Line Mounting of WebDAV
 
 (Only needed unless ClojureScript compiler talks WebDAV directly).
 
