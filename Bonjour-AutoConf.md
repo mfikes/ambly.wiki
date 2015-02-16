@@ -81,6 +81,7 @@ Use the command-line to unmount the WebDAV share.
       (prn browser flags if-index service-name reg-type domain))))
 ```
 
+```
 service found
 => #<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c>
 #<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c> 3 6 "Living Room" "_http._tcp." "local."
@@ -90,3 +91,4 @@ service found
 #<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c> 3 9 "Ambly WebDAV Server on iPhone Simulator" "_http._tcp." "local."
 service found
 #<AppleBrowser com.apple.dnssd.AppleBrowser@35612e7c> 2 10 "Ambly WebDAV Server on iPhone Simulator" "_http._tcp." "local."
+```
