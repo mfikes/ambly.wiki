@@ -34,6 +34,8 @@ umount /Volumes/Ambly-Mikes-Light-Grey-iPad
 
 # Design
 
+## Inside of `-setup`
+
 Use some Java Bonjour browsing library.
 
 `com.apple.dnssd` is mentioned [here](http://www.onjava.com/pub/a/onjava/excerpt/bonjour_ch08/)
@@ -51,3 +53,7 @@ When the REPL starts, present list of discovered Ambly endpoints, and let user p
 Then the REPL manually sets up the mount point (until / if ClojureScript support WebDAV as `:output-dir`).
 
 The REPL sets `:host` and `:output-dir` based on user's choice, and returns the `{:merge ...}` construct needed to communicate `:output-dir` back out to to the compiler environment.
+
+## Inside of -teardown
+
+Use the command-line to unmount the WebDAV share.
