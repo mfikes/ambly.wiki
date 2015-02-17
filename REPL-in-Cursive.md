@@ -1,3 +1,5 @@
+*NOTE*: Cursive REPL support is currently [broken](https://github.com/omcljs/ambly/issues/28).
+
 Cursive makes use of nREPL and thus you need to use something like Piggyback, otherwise you will encounter:
 
 `ClojureScript:cljs.user> DEBUG: unknown status need-input`
@@ -16,18 +18,6 @@ You can run Ambly in Cursive by doing the following:
 
 (cemerick.piggieback/cljs-repl
   :repl-env (jsc/repl-env)
-  :output-dir "out"
-  :optimizations :none
-  :cache-analysis true
-  :source-map true)
-```
-
-Note that you can also establish a REPL to your device by composing in the appropriate bits into that last form:
-
-```clojure
-(cemerick.piggieback/cljs-repl
-  :repl-env (jsc/repl-env :host "10.0.1.6")
-  :output-dir "/Volumes/10.0.1.6"
   :optimizations :none
   :cache-analysis true
   :source-map true)
