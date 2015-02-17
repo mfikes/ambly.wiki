@@ -1,6 +1,6 @@
-*NOTE*: Cursive REPL support is currently [not fully functional](https://github.com/omcljs/ambly/issues/28).
+*NOTE*: Cursive REPL support is currently [not fully functional](https://github.com/omcljs/ambly/issues/28). If you want to use it, you can use [this fork](https://github.com/mfikes/piggieback) of Piggieback.
 
-Cursive makes use of nREPL and thus you need to use something like Piggyback, otherwise you will encounter:
+Cursive makes use of nREPL and thus you need to use something like Piggieback, otherwise you will encounter:
 
 `ClojureScript:cljs.user> DEBUG: unknown status need-input`
 
