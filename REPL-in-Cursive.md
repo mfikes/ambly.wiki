@@ -1,4 +1,4 @@
-*NOTE*: Cursive REPL support is currently [broken](https://github.com/omcljs/ambly/issues/28).
+*NOTE*: Cursive REPL support is currently [not fully functional](https://github.com/omcljs/ambly/issues/28).
 
 Cursive makes use of nREPL and thus you need to use something like Piggyback, otherwise you will encounter:
 
