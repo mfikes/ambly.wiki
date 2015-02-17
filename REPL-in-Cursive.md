@@ -17,7 +17,7 @@ You can run Ambly in Cursive by doing the following:
   '[ambly.repl.jsc :as jsc])
 
 (cemerick.piggieback/cljs-repl
-  :repl-env (jsc/repl-env)
+  :repl-env (jsc/repl-env :choose-first-discovered true)
   :optimizations :none
   :cache-analysis true
   :source-map true)
