@@ -1,12 +1,10 @@
-*NOTE*: Cursive REPL support is currently [not fully functional](https://github.com/omcljs/ambly/issues/28). If you want to use it, you can use [this fork](https://github.com/mfikes/piggieback) of Piggieback.
-
 Cursive makes use of nREPL and thus you need to use something like Piggieback, otherwise you will encounter:
 
 `ClojureScript:cljs.user> DEBUG: unknown status need-input`
 
 You can run Ambly in Cursive by doing the following:
 
-1. Add `[com.cemerick/piggieback "0.1.5"]` to your project dependencies.
+1. Add `[com.cemerick/piggieback "0.1.6-SNAPSHOT"]` to your project dependencies.
 2. Mix in the Piggyback middleware by adding `:repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}` to your `project.clj`.
 3. Issue the following two forms in the Cursive REPL
 
