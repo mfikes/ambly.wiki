@@ -10,7 +10,9 @@ When the app launches (either from Xcode, or SpringBoard), it can overwrite the 
 
 With this approach, Shrimp would run, and presumably a React Native app would also run, and the UI would be live prior to an Ambly REPL connecting.
 
-Then when an Ambly REPL connects, things would probably just work without any modification, but it may be prudent for us to look at the Ambly REPL bootstrap sequence to see if it is doing anything undesirable in this case such as overwriting files that are already there, etc.
+Then when an Ambly REPL connects, things would probably just work without any modification, but it may be prudent for us to look at the Ambly REPL bootstrap sequence to see if it is doing anything undesirable in this case such as overwriting files that are already there, etc. 
+
+*UPDATE 23-Feb-2014*: Probably not directly relevant, but elision of `-setup` and `-tear-down` in [CLJS-1060](http://dev.clojure.org/jira/browse/CLJS-1060) seem to be catering to the fact that state may exist, and concerns about what happens if `-setup` is executed when working without a clean slate.
 
 The developer could then make change to ClojuresScript source and use the REPL to `(require ... :reload)` to get changes into the device.
 
