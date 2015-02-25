@@ -48,4 +48,4 @@ We should supply some static class method for taking an arbitrary object and ext
 
 ### Alternatives
 
-Alternative to dynamic protocol extension are `NSInvocation` and Objective-C blocks. `NSInvocation` instances are stateful objects unless I am mistaken. Objective-C blocks seem like they would fit the bill, however the protocol approach has the benefit of idiomatic verification when not used in a dynamic way.
+Alternatives to dynamic protocol extension are `NSInvocation` and Objective-C blocks. `NSInvocation` instances are stateful objects unless I am mistaken. Objective-C blocks seem like they would fit the bill, however the protocol approach has the benefit of idiomatic verification when not used in a dynamic way.
