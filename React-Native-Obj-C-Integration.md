@@ -33,9 +33,6 @@ The obvious benefit is that we can simply piggieback on all the work that React 
 We should supply a protocol `ABYJavaScriptExecutor`. The signature should match `RCTJavaScriptExecutor`. `ABYServer` initialization method would then look something like this:
 
 ```objective-c
- @param context the supplied context
- @param compilerOutputDirectory the compiler output directory
- */
 -(id)initWithContext:(id<ABYJavaScriptExecutor>)context compilerOutputDirectory:(NSURL*)compilerOutputDirectory;
 ```
 
