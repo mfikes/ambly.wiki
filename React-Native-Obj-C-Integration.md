@@ -33,11 +33,14 @@ The obvious benefit is that we can simply piggieback on all the work that React 
 We should supply a protocol `ABYJavaScriptExecutor`. The signature should match `RCTJavaScriptExecutor`. `ABYServer` initialization method would then look something like this:
 
 ```objective-c
--(id)initWithContext:(id<ABYJavaScriptExecutor>)context compilerOutputDirectory:(NSURL*)compilerOutputDirectory;
+-(id)initWithContext:(id<ABYJavaScriptExecutor>)context 
+     compilerOutputDirectory:(NSURL*)compilerOutputDirectory;
 ```
 
 We should supply some static class method for taking an arbitrary object and extending it to our protocol dynamically. This method would take two selectors:
 
 ```objective-c
-- (void) extendToABYJavaScriptExecutor:(id)class jsInvoke:(SEL)x jsEval:(SEL)x;
+- (void) extendToABYJavaScriptExecutor:(id)class 
+         jsInvoke:(SEL)x 
+         jsEval:(SEL)x;
 ```
