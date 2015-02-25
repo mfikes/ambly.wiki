@@ -27,3 +27,20 @@ We can use `evaluateApplicationScript:...` to install our own eval object. We ca
 However we should treat both of these as *implementation* details. We should provide a higher level protocol and design Ambly around it. This protocol should also expose only two *asynchronous* ways of communicating with the JavaScript context. In order to talk to React native we should investigate extending the two React Native executors to our [protocol at runtime](http://stackoverflow.com/questions/2615725/how-to-create-a-protocol-at-runtime-in-objective-c). We should verify that this can work within Ambly itself by doing so to some other trivial custom `JSContext` wrapper.
 
 The obvious benefit is that we can simply piggieback on all the work that React Native has done without duplicating any code. When building Ambly can use runtime reflection to check for the React Native executors and patch them. Once the patching has been done there is nothing more for us to do. We simply talk to the executor supplied to `RTCRootView`.
+
+### Implementation
+
+We should supply a protocol `ABYJavaScriptExecutor`. The signature should match `RCTJavaScriptExecutor`. `ABYServer` initialization method would then look something like this:
+
+```objective-c
+ @param context the supplied context
+ @param compilerOutputDirectory the compiler output directory
+ */
+-(id)initWithContext:(id<ABYJavaScriptExecutor>)context compilerOutputDirectory:(NSURL*)compilerOutputDirectory;
+```
+
+We should supply some static class method for taking an arbitrary object and extending it to our protocol dynamically. This method would take two selectors:
+
+```objective-c
+- (void) extendToABYJavaScriptExecutor:(id)class jsInvoke:(SEL)x jsEval:(SEL)x;
+```
