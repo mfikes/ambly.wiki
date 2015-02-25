@@ -22,7 +22,7 @@ React Native ships with two very useful executors, a multithreading aware `RCTCo
 
 ## Solution
 
-We can use `evaluateApplicationScript:...` to install our own eval object. We can then use `executeJSCall:...` to evaluate user supplied forms. `evaluateApplicationScript:` can be used for loading compiled namespaces etc.
+We can use `evaluateApplicationScript:...` to install our own eval object. We can then use `executeJSCall:...` to evaluate user supplied forms. `evaluateApplicationScript:...` can be used for loading compiled namespaces etc.
 
 However we should treat both of these as *implementation* details. We should provide a higher level protocol and design Ambly around it. This protocol should also expose only two *asynchronous* ways of communicating with the JavaScript context. In order to talk to React native we should investigate extending the two React Native executors to our [protocol at runtime](http://stackoverflow.com/questions/2615725/how-to-create-a-protocol-at-runtime-in-objective-c). We should verify that this can work within Ambly itself by doing to this to some other trivial custom `JSContext` wrapper.
 
