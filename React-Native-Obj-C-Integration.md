@@ -40,7 +40,7 @@ We should supply a protocol `ABYJavaScriptExecutor`. The signature should match 
 We should supply some static class method for taking an arbitrary object and extending it to our protocol dynamically. This method would take two selectors:
 
 ```objective-c
-- (void) extendToABYJavaScriptExecutor:(id)class 
++ (void) extendToABYJavaScriptExecutor:(id)class 
          jsInvoke:(SEL)x 
          jsEval:(SEL)x;
 ```
