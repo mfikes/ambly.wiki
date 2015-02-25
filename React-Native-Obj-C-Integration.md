@@ -30,7 +30,7 @@ The obvious benefit is that we can simply piggieback on all the work that React 
 
 ### Implementation
 
-We should supply a protocol `ABYJavaScriptExecutor`. The signatures should match the two method `RCTJavaScriptExecutor` along with an additional `jsBootstrap` signature. `ABYServer` initialization method would then look something like this:
+We should supply a protocol `ABYJavaScriptExecutor`. The signatures should match the two method `RCTJavaScriptExecutor` along with an additional also *asynchronous* `jsBootstrap` signature. `ABYServer` initialization method would then look something like this:
 
 ```objective-c
 -(id)initWithContext:(id<ABYJavaScriptExecutor>)context 
