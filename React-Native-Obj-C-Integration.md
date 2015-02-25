@@ -18,7 +18,7 @@ How do we use this? Hmm. At the bottom of [JSContext.h](http://opensource.apple.
 
 ## Problem Description
 
-React Native ships with two very useful executors, a multithreading aware `RCTContextExector` and a debugging friendly `RCTWebViewExecutor`. We would like Ambly to work seamlessly without having to duplicate all of their logic. Both of the concrete implementations implement the `RCTJavaScriptExecutor` protocol. This is restrictive, you can only invoke methods on JavaScript objects and get the result, or evaluate a JavaScript string (the result will be discarded). Both methods however return the error.
+React Native ships with two very useful executors, a multithreading aware `RCTContextExector` and a debugging friendly `RCTWebViewExecutor`. We would like Ambly to work seamlessly without having to duplicate all of their logic. Both of the concrete implementations implement the `RCTJavaScriptExecutor` protocol. This is restrictive, you can only invoke methods on JavaScript objects and get the result, or evaluate a JavaScript string (the result will be discarded). Both methods however return the error if any.
 
 ## Solution
 
