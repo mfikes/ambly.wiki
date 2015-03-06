@@ -5,9 +5,7 @@ Define a tiny "glue" class `ABYContextExecutor`, which is an extension of `RCTCo
 Header:
 
 ```objective-c
-#import <Foundation/Foundation.h>
 #import "../../ReactKit/Executors/RCTContextExecutor.h"
-#import "ABYContextManager.h"
 
 @interface ABYContextExecutor : RCTContextExecutor
 
