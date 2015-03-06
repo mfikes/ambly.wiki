@@ -80,7 +80,7 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
     // Inject our context into the ABYContextExecutor (it sets the static variable)
     [ABYContextExecutor setContext:self.contextManager.context];
     
-    // Set react native to use our ABYContextExecutor
+    // Set React Native to intstantiate our ABYContextExecutor
     rootView.executorClass = [ABYContextExecutor class];
     
     jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
