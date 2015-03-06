@@ -107,23 +107,11 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
 
 - (NSURL *)privateDocumentsDirectory
 {
-    NSURL *libraryDirectory = [[[NSFileManager defaultManager] URLsForDirectory:NSLibraryDirectory inDomains:NSUserDomainMask] lastObject];
-    
-    return [libraryDirectory URLByAppendingPathComponent:@"Private Documents"];
+   // Same as Ambly Demo
 }
 
 - (void)createDirectoriesUpTo:(NSURL*)directory
 {
-    if (![[NSFileManager defaultManager] fileExistsAtPath:[directory path]]) {
-        NSError *error = nil;
-        
-        if (![[NSFileManager defaultManager] createDirectoryAtPath:[directory path]
-                                       withIntermediateDirectories:YES
-                                                        attributes:nil
-                                                             error:&error]) {
-            NSLog(@"Can't create directory %@ [%@]", [directory path], error);
-            abort();
-        }
-    }
+    // Same as Ambly Demo
 }
 ```
