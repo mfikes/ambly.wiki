@@ -25,10 +25,6 @@ Implementation:
 
 static JSContext* staticContext = nil;
 
-@interface ABYContextExecutor()
-
-@end
-
 @implementation ABYContextExecutor
 
 - (instancetype)init
