@@ -1,54 +1,39 @@
 Some notes on exploring how to have both React Native and ClojureScript in same JavaScriptCore.
 
-Define a tiny "glue" class `ABYContextExecutor`, which is an extension of `RCTContextExecutor`. The only thing this extension really does is to inject a different `JSContext` into `RCTContextExecutor` (using public API!)
+I created a [small utility class](https://github.com/mfikes/bentho) that helps inject our `JSContext` into React Native.
 
-Header:
+Here is how you can run things:
 
-```objective-c
-#import "../../ReactKit/Executors/RCTContextExecutor.h"
+1. Clone https://github.com/facebook/react-native
+2. Go into `react-native/Examples/TicTacToe` and create `Podfile` with contents as below.
+3. Do `pod install`.
+4. (Optional) Do `npm install`. This sets up so that the React Native packager can run.
+4. Open `TicTacToe.xcworkspace`.
+5. (Optional) In Xcode, navigate to the **Build Phases** for **ReactKit.xcodeproj** and add a `#` prior to `nc -w 5 ...` in the **Run Script** to disable the automatic startup of the React Native packager.
+6. Navigate to the **Build Settings** for the **TicTacToe** target and in **Linking > Other Linker Flags** add `${inherited}`. 
+7. Switch from **Basic** to **All** and in **Search Paths > Header SearchPaths** add `"$(SRCROOT)/../../ReactKit"` and choose **recursive** in the pulldown on the right.
 
-@interface ABYContextExecutor : RCTContextExecutor
-
-+(void) setContext:(JSContext*)context;
-
-@end
+### Podfile
 ```
+source 'https://github.com/CocoaPods/Specs.git'
+platform :ios, '8.0'
 
-Implementation:
-
-```objective-c
-#import "ABYContextExecutor.h"
-
-#import <JavaScriptCore/JavaScriptCore.h>
-
-static JSContext* staticContext = nil;
-
-@implementation ABYContextExecutor
-
-- (instancetype)init
-{
-    return [self initWithJavaScriptThread:[NSThread mainThread]
-                         globalContextRef:staticContext.JSGlobalContextRef];
-}
-
-+(void) setContext:(JSContext*)context
-{
-    staticContext = context;
-}
-@end
+pod 'Ambly', :git => 'https://github.com/omcljs/ambly.git'
+pod 'Bentho', :git => 'https://github.com/mfikes/bentho.git'
 ```
 
 Then revise Tic Tac Toe `AppDelegate` to look like a mixture of original and Ambly Demo. 
 
-In the below, I copied a `main.jsbundle` into the Xcode project, where the file was previously created using `curl http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle -o main.jsbundle` when the package manager was running.
+In the below, I copied a `main.jsbundle` into the Xcode project, where the file was previously created using `curl http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle -o main.jsbundle` when the package manager was running. You can also just run the React Native packager.
 
 ```objective-c
 #import "AppDelegate.h"
 
+#import "RCTRootView.h"
+
 #import "ABYServer.h"
 #import "ABYContextManager.h"
 #import "ABYContextExecutor.h"
-#import "../../ReactKit/Base/RCTRootView.h"
 
 @interface AppDelegate()
 
@@ -67,6 +52,10 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
     // Loading JavaScript code - uncomment the one you want.
     
     // ...
+    jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];    
+    
+    rootView.scriptURL = jsCodeLocation;
+    rootView.moduleName = @"TicTacToeApp";
     
     // Set up the compiler output directory
     NSURL* compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
@@ -80,12 +69,7 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
     
     // Set React Native to intstantiate our ABYContextExecutor
     rootView.executorClass = [ABYContextExecutor class];
-    
-    jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
-    
-    rootView.scriptURL = jsCodeLocation;
-    rootView.moduleName = @"TicTacToeApp";
-    
+
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     UIViewController *rootViewController = [[UIViewController alloc] init];
     rootViewController.view = rootView;
