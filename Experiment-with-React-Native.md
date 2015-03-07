@@ -31,6 +31,8 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
 
 #import "RCTRootView.h"
 
+// vvvvv   NEW HUNK 1 START   vvvvv
+
 #import "ABYServer.h"
 #import "ABYContextManager.h"
 #import "ABYContextExecutor.h"
@@ -42,6 +44,8 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
 
 @end
 
+// ^^^^^    NEW HUNK 1 END    ^^^^^
+
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -50,13 +54,14 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
     RCTRootView *rootView = [[RCTRootView alloc] init];
     
     // Loading JavaScript code - uncomment the one you want.
-    
-    // ...
+    // ... (Elided. Just make sure jsCodeLocation is set via OPTION 1 or OPTION 2)
     jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];    
     
     rootView.scriptURL = jsCodeLocation;
     rootView.moduleName = @"TicTacToeApp";
     
+// vvvvv   NEW HUNK 2 START   vvvvv
+
     // Set up the compiler output directory
     NSURL* compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
     [self createDirectoriesUpTo:compilerOutputDirectory];
@@ -70,12 +75,16 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
     // Set React Native to intstantiate our ABYContextExecutor
     rootView.executorClass = [ABYContextExecutor class];
 
+// ^^^^^    NEW HUNK 2 END    ^^^^^
+
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     UIViewController *rootViewController = [[UIViewController alloc] init];
     rootViewController.view = rootView;
     self.window.rootViewController = rootViewController;
     [self.window makeKeyAndVisible];
     
+// vvvvv   NEW HUNK 3 START   vvvvv
+
     // Now that React Native has been initialized, fire up our REPL server
     self.replServer = [[ABYServer alloc] initWithContext:self.contextManager.context
                                  compilerOutputDirectory:compilerOutputDirectory];
@@ -84,6 +93,8 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
         NSLog(@"Failed to start REPL server.");
     }
     
+// ^^^^^    NEW HUNK 3 END    ^^^^^
+
     return YES;
 }
 
