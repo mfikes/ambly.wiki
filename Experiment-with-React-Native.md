@@ -37,7 +37,7 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
 
 #import "ABYServer.h"
 #import "ABYContextManager.h"
-#import "ABYContextExecutor.h"
+#import "BTHContextExecutor.h"
 
 @interface AppDelegate()
 
@@ -74,8 +74,8 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
     // Inject our context into the ABYContextExecutor (it sets the static variable)
     [ABYContextExecutor setContext:self.contextManager.context];
     
-    // Set React Native to intstantiate our ABYContextExecutor
-    rootView.executorClass = [ABYContextExecutor class];
+    // Set React Native to intstantiate our BTHContextExecutor
+    rootView.executorClass = [BTHContextExecutor class];
 
 // ^^^^^    NEW HUNK 2 END    ^^^^^
 
