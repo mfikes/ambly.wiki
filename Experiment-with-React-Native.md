@@ -71,8 +71,8 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
     // Set up our context
     self.contextManager = [[ABYContextManager alloc] initWithCompilerOutputDirectory:compilerOutputDirectory];
     
-    // Inject our context into the ABYContextExecutor (it sets the static variable)
-    [ABYContextExecutor setContext:self.contextManager.context];
+    // Inject our context into the BTHContextExecutor (it sets the static variable)
+    [BTHContextExecutor setContext:self.contextManager.context];
     
     // Set React Native to intstantiate our BTHContextExecutor
     rootView.executorClass = [BTHContextExecutor class];
@@ -110,3 +110,5 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
     // Same as Ambly Demo
 }
 ```
+
+The Ambly Demo private documents directory code is [here](https://github.com/omcljs/ambly/blob/master/ObjectiveC/Ambly%20Demo/Ambly%20Demo/AppDelegate.m#L50).
