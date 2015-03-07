@@ -26,6 +26,8 @@ Then revise Tic Tac Toe `AppDelegate` to look like a mixture of original and Amb
 
 In the below, I copied a `main.jsbundle` into the Xcode project, where the file was previously created using `curl http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle -o main.jsbundle` when the package manager was running. You can also just run the React Native packager.
 
+The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 new hunks inserted as marked below.
+
 ```objective-c
 #import "AppDelegate.h"
 
