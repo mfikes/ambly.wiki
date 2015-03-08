@@ -3,10 +3,7 @@ Cursive makes use of nREPL, but doesn't support nREPL's `{:status :need-input}`.
 Thus, if you start Ambly using 
 
 ```clojure
-(repl/repl* (jsc/repl-env)
-  {:optimizations :none
-   :cache-analysis true
-   :source-map true})
+(repl/repl* (jsc/repl-env) {:source-map true})
 ```
 
 you will see
@@ -27,8 +24,6 @@ It is possible to work around this particular issue by using Piggieback. But not
 
 (cemerick.piggieback/cljs-repl
   :repl-env (jsc/repl-env :choose-first-discovered true)
-  :optimizations :none
-  :cache-analysis true
   :source-map true
   :print println
   :print-no-newline print
