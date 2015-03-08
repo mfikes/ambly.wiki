@@ -28,3 +28,46 @@ I'm wondering if, instead, we can use a (somewhat complicated, as in the [Clojur
 
 If we have a non-monolithic tree of files, would that cause any issues with React Native? In other words, does React Native want a monolithic file (the `jsCodeLocation` URL)? I'm thinking to solve this we can have such a bundle for shipping apps (`:advanced`), but for dev, we can have `ABYContextManager` bootstrap ClojureScript and the entire tree of files (just like Shrimp for `:none`), and then we can set `jsCodeLocation` to point to a dummy URL that has nothing (or just enough to get React Native to "go").
 
+# More Notes 7-Mar-2015
+
+Loading dependencies in the above fashion is challenging. I got to the point where I was having `require` delegate to `goog.require` as needed to actually load a file, but having difficulty getting `module.exports` to do the right thing (needing to declare `global.module = {}` before loading a file). This involved much hacking without me really understanding.
+
+After a while spinning wheels with the above (but not giving up completely), I instead tried the alternate approach of just using the React Native packager for now, with the following compiler options in my `project.clj`:
+
+```clojure
+{:output-dir     "out"
+                                       :output-to      "js/main.js"
+                                       :optimizations  :none
+                                       :cache-analysis true
+                                       :source-map     true
+                                       :foreign-libs   [{:file     "http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle"
+                                                         :provides ["react.native"]}]}
+```
+
+This loads the app (I left the `TicTacToeApp.js` in place so that it launches).
+
+Then I can play around and poke at what's in JavaScriptCore with the Ambly REPL, reverse engineering as needed.
+
+The following is interesting: It starts up a new TicTacToe game in the root window (they stack vertically):
+```clojure
+(def app-registry (js/require "AppRegistry"))
+(.runApplication app-registry "TicTacToeApp" (clj->js {"rootTag" 1}))
+```
+
+I tried loading Om
+
+```
+ClojureScript:cljs.user> (require 'om.core)
+ReferenceError: Can't find variable: React
+	 global code (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.8.8/om-0.8.8.jar!/om/dom.cljs:41:6)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 global code (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.8.8/om-0.8.8.jar!/om/core.cljs:6:13)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+```
+
+The above perhaps indicates a challenge that we will have with the module "protection" scheme: Each module appears to be closed inside a function which serves little purpose but to provide protective scope. The entire TicTacToe game is in a module protected in this way.
