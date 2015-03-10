@@ -230,3 +230,11 @@ In short, the third argument to `__d`, the `factory` is the function that is cal
 ```
 
 But we need to be able to `(js/React.createClass ...)`
+
+So, instead
+
+```clojure
+(set! js/React (js/require "react-native/react-native"))
+(js/React.createClass nil)
+```
+
