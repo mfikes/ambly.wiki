@@ -221,3 +221,12 @@ Where the wrapping function `__d` is set up at the beginning (inside a `(functio
 ```
 
 In short, the third argument to `__d`, the `factory` is the function that is called to define the module, and it looks like `defaultDeps`, which has `module`, and `exports` is part of the machinery.
+
+# Notes 10-Mar-2015
+
+```clojure
+(def React (js/require "react-native/react-native"))
+(React.createClass nil)
+```
+
+But we need to be able to `(js/React.createClass ...)`
