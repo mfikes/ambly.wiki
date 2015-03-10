@@ -253,3 +253,24 @@ TypeError: undefined is not an object (evaluating 'React.DOM.input')
 	 (NO_SOURCE_FILE)
 	 (NO_SOURCE_FILE)
 ```
+
+Redefined tags in Om with [this commit](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd8f206f27d632a).
+
+Then:
+
+```clojure
+(ns example
+  (:require [om.core :as om]
+            [om.dom :as dom]))
+
+(defn widget [data owner]
+  (reify
+    om/IRender
+    (render [this]
+      (dom/Text nil (:text data)))))
+
+(om/root widget {:text "Hello world!"}
+  {:target (clj->js {"rootTag" 1})})
+```
+
+These execute without error, but have not effect.
