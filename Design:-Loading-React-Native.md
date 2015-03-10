@@ -238,3 +238,18 @@ So, instead
 (js/React.createClass nil)
 ```
 
+Now, we get much farther :)
+
+```
+ClojureScript:cljs.user> (require 'om.core)
+TypeError: undefined is not an object (evaluating 'React.DOM.input')
+	 global code (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.8.8/om-0.8.8.jar!/om/dom.cljs:41:6)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 global code (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.8.8/om-0.8.8.jar!/om/core.cljs:6:13)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+```
