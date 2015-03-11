@@ -280,3 +280,12 @@ RCTJSLog> "You cannot render into anything but a top root"
 ```
 if `:target` value is not 1 mod 10.
 
+
+```clojure
+(defn widget [data owner]
+  (reify
+    om/IRender
+    (render [this]
+      (dom/View nil
+        (dom/Text nil (:text data))))))
+```
