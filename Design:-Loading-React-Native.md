@@ -286,6 +286,6 @@ if `:target` value is not 1 mod 10.
   (reify
     om/IRender
     (render [this]
-      (dom/View nil
-        (dom/Text nil (:text data))))))
+      (dom/View #js {:style "styles.container"}
+        (dom/Text #js {:style "styles.title"} (:text data))))))
 ```
