@@ -271,7 +271,7 @@ Then:
     (render [this]
       (dom/Text nil (:text data)))))
 
-(om/root widget {:text "Hello world!"} {:target  (clj->js {"rootTag" 1})})
+(om/root widget {:text "Hello world!"} {:target 1})
 ```
 
 That last line logs
