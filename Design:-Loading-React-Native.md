@@ -259,6 +259,8 @@ Redefined tags in Om with [this commit](https://github.com/mfikes/om/commit/f9a3
 Then:
 
 ```clojure
+(set! js/React (js/require "react-native/react-native"))
+
 (ns example
   (:require [om.core :as om]
             [om.dom :as dom]))
