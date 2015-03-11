@@ -273,6 +273,7 @@ Then:
 
 (om/root widget {:text "Hello world!"} {:target 1})
 ```
+This will cause a black bar to be rendered (looks like over the status bar).
 
 That last line logs
 ```
@@ -280,6 +281,7 @@ RCTJSLog> "You cannot render into anything but a top root"
 ```
 if `:target` value is not 1 mod 10.
 
+Alternative attempt with a wrapping `View`, but same result:
 
 ```clojure
 (defn widget [data owner]
@@ -288,4 +290,10 @@ if `:target` value is not 1 mod 10.
     (render [this]
       (dom/View #js {:style "styles.container"}
         (dom/Text #js {:style "styles.title"} (:text data))))))
+```
+
+This shows evidence things are being mounted:
+```
+(js/require "ReactIOSMount")
+#js {:instanceCount 2, ....
 ```
