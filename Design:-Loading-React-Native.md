@@ -22,7 +22,7 @@ Then:
 (om/root widget {:text "Hello world!"} {:target 1})
 ```
 
-This will cause a black bar along the top to be rendered (looks like over the status bar).
+This will cause a black bar along the top to be rendered (looks like over the status bar). If you set breakpoints in the React Native code, you can see that a `RCTText` instance is inserted and its text is set to be `"Hello world!"`, but the `RCTText` has `frame = (0 0; 0 0)` and it is given a react tag of 43.
 
 Note, that `:target` value must be congruent to 1 mod 10, as those are the ones reserved by React Native for root views. Otherwise the `om/root` call logs this in Xcode:
 ```
