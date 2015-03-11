@@ -271,7 +271,7 @@ Then:
     (render [this]
       (dom/Text nil (:text data)))))
 
-(om/root widget {:text "Hello world!"} {:target {"rootTag" 1}})
+(om/root widget {:text "Hello world!"} {:target  (clj->js {"rootTag" 1})})
 ```
 
 These execute without error, but have not effect.
