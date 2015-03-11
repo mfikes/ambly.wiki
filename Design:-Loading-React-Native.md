@@ -1,6 +1,8 @@
+Using Tic Tac Toe example app in [this modified fork of React Native](https://github.com/mfikes/react-native-cljs/commits/master).
 
+Built `"dev"` target in [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), and running `script/jscrepljs` in there.
 
-Redefined tags in Om with [this commit](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd8f206f27d632a).
+Redefined tags in Om with [this commit in a fork of Om](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd8f206f27d632a).
 
 Then:
 
