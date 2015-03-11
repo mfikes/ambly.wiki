@@ -274,4 +274,8 @@ Then:
 (om/root widget {:text "Hello world!"} {:target  (clj->js {"rootTag" 1})})
 ```
 
-These execute without error, but have not effect.
+That last line logs
+```
+RCTJSLog> "You cannot render into anything but a top root"
+```
+
