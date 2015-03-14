@@ -68,8 +68,10 @@ Error: Invariant Violation: ReactCompositeComponent.render(): A valid ReactCompo
 	 (NO_SOURCE_FILE)
 	 (NO_SOURCE_FILE)
 	 (NO_SOURCE_FILE)
-	 om$dom$render ( [jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.9.0-SNAPSHOT/om-0.9.0-SNAPSHOT.jar!/om/dom.cljs:49:3](https://github.com/mfikes/om/blob/master/src/om/dom.cljs#L49) )
+	 om$dom$render (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.9.0-SNAPSHOT/om-0.9.0-SNAPSHOT.jar!/om/dom.cljs:49:3))
 	 om$core$root_$_rootf (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.9.0-SNAPSHOT/om-0.9.0-SNAPSHOT.jar!/om/core.cljs:1128:23)
 	 om$core$root (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.9.0-SNAPSHOT/om-0.9.0-SNAPSHOT.jar!/om/core.cljs:1187:7)
 	 (NO_SOURCE_FILE)
 ```
+
+[Source for om$dom$render](https://github.com/mfikes/om/blob/master/src/om/dom.cljs#L49)
