@@ -45,3 +45,31 @@ This shows evidence things are being mounted:
 (js/require "ReactIOSMount")
 #js {:instanceCount 2, ....
 ```
+
+# Update
+
+With the latest React Native, you now get an error
+
+```
+ClojureScript:example> (om/root widget {:text "Hello world!"} {:target 1})
+Error: Invariant Violation: ReactCompositeComponent.render(): A valid ReactComponent must be returned. You may have returned undefined, an array or some other invalid object.
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 (NO_SOURCE_FILE)
+	 om$dom$render (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.9.0-SNAPSHOT/om-0.9.0-SNAPSHOT.jar!/om/dom.cljs:49:3)
+	 om$core$root_$_rootf (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.9.0-SNAPSHOT/om-0.9.0-SNAPSHOT.jar!/om/core.cljs:1128:23)
+	 om$core$root (jar:file:/Users/mfikes/.m2/repository/org/omcljs/om/0.9.0-SNAPSHOT/om-0.9.0-SNAPSHOT.jar!/om/core.cljs:1187:7)
+	 (NO_SOURCE_FILE)
+```
