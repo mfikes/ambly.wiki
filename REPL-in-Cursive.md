@@ -3,7 +3,7 @@ Cursive makes use of nREPL, but doesn't support nREPL's `{:status :need-input}`.
 Thus, if you start Ambly using 
 
 ```clojure
-(repl/repl* (jsc/repl-env) {:source-map true})
+(repl/repl* (jsc/repl-env) {})
 ```
 
 you will see
