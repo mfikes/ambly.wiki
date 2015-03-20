@@ -24,7 +24,6 @@ It is possible to work around this particular issue by using Piggieback. But not
 
 (cemerick.piggieback/cljs-repl
   :repl-env (jsc/repl-env :choose-first-discovered true)
-  :source-map true
   :print println
   :print-no-newline print
   :flush flush)
