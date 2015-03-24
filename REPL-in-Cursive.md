@@ -13,8 +13,9 @@ you will see
 It is possible to work around this particular issue by using Piggieback. But note, there are other issues when using Piggieback with the latest features in ClosureScript master such as source mapping support that haven't yet been resolved. But, by using the below, you will get a partially functioning REPL:
 
 1. Add `[com.cemerick/piggieback "0.1.6-SNAPSHOT"]` to your project dependencies.
-2. Mix in the Piggyback middleware by adding `:repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}` to your `project.clj`.
-3. Issue the following two forms in the Cursive REPL
+2. Ensure you have a later nREPL impl: `:profiles {:dev {:dependencies [[org.clojure/tools.nrepl "0.2.9"]]}}`
+3. Mix in the Piggyback middleware by adding `:repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}` to your `project.clj`.
+4. Issue the following two forms in the Cursive REPL
 
 ```clojure
 (require
@@ -23,10 +24,7 @@ It is possible to work around this particular issue by using Piggieback. But not
   '[ambly.repl.jsc :as jsc])
 
 (cemerick.piggieback/cljs-repl
-  :repl-env (jsc/repl-env :choose-first-discovered true)
-  :print println
-  :print-no-newline print
-  :flush flush)
+  :repl-env (jsc/repl-env :choose-first-discovered true))
 ```
 
 The above will cause Ambly to connect to the first discovered device. (The menu that allows you to choose a device relies on the ability to call `read-line`, which isn't supported owing to the current lack of support for nREPL `{:status :need-input}`.)
