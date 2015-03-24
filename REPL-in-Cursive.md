@@ -24,7 +24,7 @@ It is possible to work around this particular issue by using Piggieback. But not
   '[ambly.repl.jsc :as jsc])
 
 (cemerick.piggieback/cljs-repl
-  :repl-env (jsc/repl-env :choose-first-discovered true))
+  (jsc/repl-env :choose-first-discovered true))
 ```
 
 The above will cause Ambly to connect to the first discovered device. (The menu that allows you to choose a device relies on the ability to call `read-line`, which isn't supported owing to the current lack of support for nREPL `{:status :need-input}`.)
