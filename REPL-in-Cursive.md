@@ -13,7 +13,7 @@ you will see
 It is possible to work around this particular issue by using Piggieback. But note, there are other issues when using Piggieback with the latest features in ClosureScript master such as source mapping support that haven't yet been resolved. But, by using the below, you will get a partially functioning REPL:
 
 1. Add `[com.cemerick/piggieback "0.2.0-SNAPSHOT"]` to your project dependencies.
-2. Ensure you have a later nREPL impl: `:profiles {:dev {:dependencies [[org.clojure/tools.nrepl "0.2.9"]]}}`
+2. Ensure you have a later nREPL impl: `:profiles {:dev {:dependencies [[org.clojure/tools.nrepl "0.2.10"]]}}`
 3. Mix in the Piggyback middleware by adding `:repl-options {:nrepl-middleware [cemerick.piggieback/wrap-cljs-repl]}` to your `project.clj`.
 4. Issue the following two forms in the Cursive REPL
 
