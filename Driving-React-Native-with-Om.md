@@ -1,6 +1,6 @@
 Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]].
 
-Built `"dev"` target in [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), and running `script/jscrepljs` in there.
+Built `"dev"` target in [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), and running `script/jscrepljs` in there. (Currently not loading the `main.js` into Tic Tac Toe app).
 
 Redefined tags in Om with [this commit in a fork of Om](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd8f206f27d632a).
 
