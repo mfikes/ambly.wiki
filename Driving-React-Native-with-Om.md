@@ -1,4 +1,4 @@
-Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]]
+Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]].
 
 Built `"dev"` target in [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), and running `script/jscrepljs` in there.
 
