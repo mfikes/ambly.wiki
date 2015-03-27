@@ -9,7 +9,7 @@ Here is how you can run things:
 3. Do `pod install`.
 4. (Optional) Do `npm install`. This sets up so that the React Native packager can run.
 4. Open `TicTacToe.xcworkspace`.
-5. (Optional) In Xcode, navigate to the **Build Phases** for **ReactKit.xcodeproj** and add a `#` prior to `nc -w 5 ...` in the **Run Script** to disable the automatic startup of the React Native packager.
+5. (Optional) In Xcode, navigate to the **Build Phases** for **React.xcodeproj** and add a `#` prior to `nc -w 5 ...` in the **Run Script** to disable the automatic startup of the React Native packager.
 6. Navigate to the **Build Settings** for the **TicTacToe** target and in **Linking > Other Linker Flags** and replace `-ObjC` with `${inherited}`. 
 
 ### Podfile
