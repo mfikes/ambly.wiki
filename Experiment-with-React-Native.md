@@ -28,11 +28,23 @@ In the below, I copied a `main.jsbundle` into the Xcode project, where the file 
 The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 new hunks inserted as marked below.
 
 ```objective-c
+/**
+ * The examples provided by Facebook are for non-commercial testing and
+ * evaluation purposes only.
+ *
+ * Facebook reserves all rights not expressly granted.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ * OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NON INFRINGEMENT. IN NO EVENT SHALL
+ * FACEBOOK BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN
+ * AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+ * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+
 #import "AppDelegate.h"
 
 #import "RCTRootView.h"
-
-// vvvvv   NEW HUNK 1 START   vvvvv
 
 #import "ABYServer.h"
 #import "ABYContextManager.h"
@@ -45,69 +57,88 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
 
 @end
 
-// ^^^^^    NEW HUNK 1 END    ^^^^^
-
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    NSURL *jsCodeLocation;
-    RCTRootView *rootView = [[RCTRootView alloc] init];
-    
-    // Loading JavaScript code - uncomment the one you want.
-    // ... (Elided. Just make sure jsCodeLocation is set via OPTION 1 or OPTION 2)
-    jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];    
-    
-    rootView.scriptURL = jsCodeLocation;
-    rootView.moduleName = @"TicTacToeApp";
-    
-// vvvvv   NEW HUNK 2 START   vvvvv
+  NSURL *jsCodeLocation;
 
-    // Set up the compiler output directory
-    NSURL* compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
-    [self createDirectoriesUpTo:compilerOutputDirectory];
-    
-    // Set up our context
-    self.contextManager = [[ABYContextManager alloc] initWithCompilerOutputDirectory:compilerOutputDirectory];
-    
-    // Inject our context into the BTHContextExecutor (it sets the static variable)
-    [BTHContextExecutor setContext:self.contextManager.context];
-    
-    // Set React Native to intstantiate our BTHContextExecutor
-    rootView.executorClass = [BTHContextExecutor class];
+  // Loading JavaScript code - uncomment the one you want.
 
-// ^^^^^    NEW HUNK 2 END    ^^^^^
+  // OPTION 1
+  // Load from development server. Start the server from the repository root:
+  //
+  // $ npm start
+  //
+  // To run on device, change `localhost` to the IP address of your computer, and make sure your computer and
+  // iOS device are on the same Wi-Fi network.
+  jsCodeLocation = [NSURL URLWithString:@"http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle"];
 
-    self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-    UIViewController *rootViewController = [[UIViewController alloc] init];
-    rootViewController.view = rootView;
-    self.window.rootViewController = rootViewController;
-    [self.window makeKeyAndVisible];
+  // OPTION 2
+  // Load from pre-bundled file on disk. To re-generate the static bundle, run
+  //
+  // $ curl http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle -o main.jsbundle
+  //
+  // and uncomment the next following line
+  // jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
+
+  RCTRootView *rootView = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation
+                                                      moduleName:@"TicTacToeApp"
+                                                   launchOptions:launchOptions];
+
+  // Set up the compiler output directory
+  NSURL* compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
+  [self createDirectoriesUpTo:compilerOutputDirectory];
     
-// vvvvv   NEW HUNK 3 START   vvvvv
-
-    // Now that React Native has been initialized, fire up our REPL server
-    self.replServer = [[ABYServer alloc] initWithContext:self.contextManager.context
-                                 compilerOutputDirectory:compilerOutputDirectory];
-    BOOL successful = [self.replServer startListening];
-    if (!successful) {
-        NSLog(@"Failed to start REPL server.");
-    }
+  // Set up our context
+  self.contextManager = [[ABYContextManager alloc] initWithContext:[[JSContext alloc] init]
+                                           compilerOutputDirectory:compilerOutputDirectory];
+  [self.contextManager setUpAmblyImportScript];
     
-// ^^^^^    NEW HUNK 3 END    ^^^^^
-
-    return YES;
+  // Inject our context into the BTHContextExecutor (it sets the static variable)
+  [BTHContextExecutor setContext:self.contextManager.context];
+    
+  // Set React Native to intstantiate our BTHContextExecutor
+  rootView.executorClass = [BTHContextExecutor class];
+    
+  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+  UIViewController *rootViewController = [[UIViewController alloc] init];
+  rootViewController.view = rootView;
+  self.window.rootViewController = rootViewController;
+  [self.window makeKeyAndVisible];
+    
+  // Now that React Native has been initialized, fire up our REPL server
+  self.replServer = [[ABYServer alloc] initWithContext:self.contextManager.context
+                               compilerOutputDirectory:compilerOutputDirectory];
+  BOOL successful = [self.replServer startListening];
+  if (!successful) {
+      NSLog(@"Failed to start REPL server.");
+  }
+    
+  return YES;
 }
 
 - (NSURL *)privateDocumentsDirectory
 {
-   // Same as Ambly Demo
+    NSURL *libraryDirectory = [[[NSFileManager defaultManager] URLsForDirectory:NSLibraryDirectory inDomains:NSUserDomainMask] lastObject];
+    
+    return [libraryDirectory URLByAppendingPathComponent:@"Private Documents"];
 }
 
 - (void)createDirectoriesUpTo:(NSURL*)directory
 {
-    // Same as Ambly Demo
+    if (![[NSFileManager defaultManager] fileExistsAtPath:[directory path]]) {
+        NSError *error = nil;
+        
+        if (![[NSFileManager defaultManager] createDirectoryAtPath:[directory path]
+                                       withIntermediateDirectories:YES
+                                                        attributes:nil
+                                                             error:&error]) {
+            NSLog(@"Can't create directory %@ [%@]", [directory path], error);
+            abort();
+        }
+    }
 }
-```
 
-The Ambly Demo private documents directory code is [here](https://github.com/omcljs/ambly/blob/master/ObjectiveC/Ambly%20Demo/Ambly%20Demo/AppDelegate.m#L50).
+@end
+```
