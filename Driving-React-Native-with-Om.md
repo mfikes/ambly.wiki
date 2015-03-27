@@ -6,6 +6,8 @@ Redefined tags in Om with [this commit in a fork of Om](https://github.com/mfike
 
 Then launch Tic Tac Toe example and Ambly REPL in `clik-clak-joe` (by running `script/jscrepljs` in `clik-clak-joe/ClojureScript`. Then issue:
 
+Note: Stuff below is WIP that was being investigated with the pre-release, and may no longer work.
+
 ```clojure
 (set! js/React (js/require "react-native/react-native"))
 
