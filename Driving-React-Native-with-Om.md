@@ -4,7 +4,7 @@ Built `"dev"` target in [this ClojureScript project](https://github.com/mfikes/c
 
 Redefined tags in Om with [this commit in a fork of Om](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd8f206f27d632a).
 
-Then:
+Then launch Tic Tac Toe example and Ambly REPL in `cliq-clak-joe`
 
 ```clojure
 (set! js/React (js/require "react-native/react-native"))
