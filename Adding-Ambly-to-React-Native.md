@@ -46,6 +46,8 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
 
 #import "RCTRootView.h"
 
+// NEW CHUNK 1 START vvvvvvvvvvv
+
 #import "ABYServer.h"
 #import "ABYContextManager.h"
 #import "BTHContextExecutor.h"
@@ -56,6 +58,8 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
 @property (strong, nonatomic) ABYContextManager* contextManager;
 
 @end
+
+// NEW CHUNK 1 END ^^^^^^^^^^^^^
 
 @implementation AppDelegate
 
@@ -86,6 +90,8 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
                                                       moduleName:@"TicTacToeApp"
                                                    launchOptions:launchOptions];
 
+  // NEW CHUNK 2 START vvvvvvvvvvv
+
   // Set up the compiler output directory
   NSURL* compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
   [self createDirectoriesUpTo:compilerOutputDirectory];
@@ -101,12 +107,16 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
   // Set React Native to intstantiate our BTHContextExecutor
   rootView.executorClass = [BTHContextExecutor class];
     
+  // NEW CHUNK 2 END ^^^^^^^^^^^^^
+
   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
   UIViewController *rootViewController = [[UIViewController alloc] init];
   rootViewController.view = rootView;
   self.window.rootViewController = rootViewController;
   [self.window makeKeyAndVisible];
-    
+  
+  // NEW CHUNK 3 START vvvvvvvvvvv
+  
   // Now that React Native has been initialized, fire up our REPL server
   self.replServer = [[ABYServer alloc] initWithContext:self.contextManager.context
                                compilerOutputDirectory:compilerOutputDirectory];
@@ -114,9 +124,13 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
   if (!successful) {
       NSLog(@"Failed to start REPL server.");
   }
-    
+   
+  // NEW CHUNK 3 END ^^^^^^^^^^^^^
+ 
   return YES;
 }
+
+// NEW CHUNK 4 START vvvvvvvvvvv
 
 - (NSURL *)privateDocumentsDirectory
 {
@@ -139,6 +153,8 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 3 n
         }
     }
 }
+
+// NEW CHUNK 4 END ^^^^^^^^^^^
 
 @end
 ```
