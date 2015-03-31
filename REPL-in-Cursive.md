@@ -14,7 +14,7 @@ There are two ways to avoid this:
 
 # Use `clojure.main` REPL
 
-With Cursive 0.1.50 or later you can choose "Use clojure.main in normal JVM process" when configuring the Cursive REPL. Then, you can start Ambly using
+With Cursive 0.1.51 or later you can choose "Use clojure.main in normal JVM process" when configuring the Cursive REPL. Then, you can start Ambly using
 
 ```clojure
 (require
