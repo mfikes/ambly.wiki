@@ -1,4 +1,4 @@
-Cursive makes use of nREPL, but doesn't support nREPL's `{:status :need-input}`. (See [cursiveclojure/cursive#358](https://github.com/cursiveclojure/cursive/issues/358).)
+Normally, Cursive makes use of nREPL, but doesn't support nREPL's `{:status :need-input}`. (See [cursiveclojure/cursive#358](https://github.com/cursiveclojure/cursive/issues/358).)
 
 Thus, if you start Ambly using 
 
@@ -10,7 +10,25 @@ you will see
 
 `Choice: DEBUG: unknown status need-input`.
 
-It is possible to work around this particular issue by using Piggieback:
+There are two ways to avoid this:
+
+# Use `clojure.main` REPL
+
+With Cursive 0.1.50 or later you can choose "Use clojure.main in normal JVM process" when configuring the Cursive REPL. Then, you can start Ambly using
+
+```clojure
+(require
+  '[cljs.repl :as repl]
+  '[ambly.repl.jsc :as jsc])
+```
+
+```clojure
+(repl/repl (jsc/repl-env))
+```
+
+# Use Piggieback
+
+With Piggieback, you can use nREPL (but you will not be able to control which device Ambly connects to):
 
 1. Add `[com.cemerick/piggieback "0.2.0"]` to your project dependencies.
 2. Ensure you explicitly pin a later nREPL implementation by including the following in your `project.cl` (workaround for a [Leiningen issue](https://github.com/technomancy/leiningen/issues/1771)): `:profiles {:dev {:dependencies [[org.clojure/tools.nrepl "0.2.10"]]}}`
