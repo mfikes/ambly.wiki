@@ -9,7 +9,7 @@ Then launch Tic Tac Toe example and Ambly REPL in `clik-clak-joe` (by running `s
 Note: Stuff below is WIP that was being investigated with the pre-release, and may no longer work.
 
 ```clojure
-(set! js/React (js/require "react-native/react-native"))
+(set! js/React (js/require "react-native/Libraries/react-native/react-native"))
 
 (ns example
   (:require [om.core :as om]
