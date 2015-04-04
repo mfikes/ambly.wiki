@@ -63,6 +63,8 @@ Error: Invariant Violation: ReactCompositeComponent.render(): A valid ReactCompo
 
 # Update 4-Apr-2015
 
+In [this commit](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd8f206f27d632a) I had revised `gen-react-dom-inline-fn` to eliminate `DOM.`, so that `(dom/Text nil nil)` ends up calling `(js/React.Text nil nil)`, which evidently used to work in the alpha. I read up on what `DOM.` _is_ in React, read the comments in `createElement` and found that this gets me back to where I was:
+
 ```clojure
 (defn widget [data owner]
   (reify
