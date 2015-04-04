@@ -60,3 +60,13 @@ Error: Invariant Violation: ReactCompositeComponent.render(): A valid ReactCompo
 ```
 
 [Source for om$dom$render](https://github.com/mfikes/om/blob/master/src/om/dom.cljs#L49)
+
+# Update 4-Apr-2015
+
+```clojure
+(defn widget [data owner]
+  (reify
+    om/IRender
+    (render [this]
+      (js/React.createElement js/React.Text nil (:text data))))))
+```
