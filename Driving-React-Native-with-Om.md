@@ -19,67 +19,6 @@ Note: Stuff below is WIP that was being investigated with the pre-release, and m
   (reify
     om/IRender
     (render [this]
-      (dom/Text nil (:text data)))))
-
-(om/root widget {:text "Hello world!"} {:target 1})
-```
-
-This will cause a black bar along the top to be rendered (looks like over the status bar). If you set breakpoints in the React Native code, you can see that a `RCTText` instance is inserted and its text is set to be `"Hello world!"`, but the `RCTText` has `frame = (0 0; 0 0)` and it is given a react tag of 43.
-
-Note, that `:target` value must be congruent to 1 mod 10, as those are the ones reserved by React Native for root views. Otherwise the `om/root` call logs this in Xcode:
-```
-RCTJSLog> "You cannot render into anything but a top root"
-```
-
-# Update
-
-With the released React Native, you now get an error
-
-```
-example=> (om/root widget {:text "Hello world!"} {:target 1})
-Error: Invariant Violation: ReactCompositeComponent.render(): A valid ReactComponent must be returned. You may have returned undefined, an array or some other invalid object.
-	invariant (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:1804:24)
-	_renderValidatedComponent (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:16767:14)
-	ReactCompositeComponent__renderValidatedComponent (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:5143:26)
-	mountComponent (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:16196:55)
-	ReactCompositeComponent_mountComponent (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:5143:26)
-	mountComponent (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:5212:49)
-	mountComponentIntoNode (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:15669:46)
-	perform (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:6275:24)
-	batchedMountComponentIntoNode (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:15688:22)
-	perform (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:6275:24)
-	batchedUpdates (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:13790:26)
-	batchedUpdates (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:4807:34)
-	renderComponent (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:15740:32)
-	ReactMount__renderNewRootComponent (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:5143:26)
-	render (NO_SOURCE_FILE <http://localhost:8081/Examples/TicTacToe/TicTacToeApp.includeRequire.runModule.bundle>:1438:32)
-	om.dom/render (om/dom.cljs:49:4)
-	om$core$root_$_rootf (om/core.cljs:1128:32)
-	om$core$root (om/core.cljs:1187:8)
-	global code (NO_SOURCE_FILE)
-```
-
-[Source for om$dom$render](https://github.com/mfikes/om/blob/master/src/om/dom.cljs#L49)
-
-# Update 4-Apr-2015
-
-In [this commit](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd8f206f27d632a) I had revised `gen-react-dom-inline-fn` to eliminate `DOM.`, so that `(dom/Text nil nil)` ends up calling `(js/React.Text nil nil)`, which evidently used to work in the alpha. I read up on what `DOM.` _is_ in React, read the comments in `createElement` and found that this gets me back to where I was (black bar across top, with the string `"Hello world!"` being sent to an `RCTText` instance:
-
-```clojure
-(defn widget [data owner]
-  (reify
-    om/IRender
-    (render [this]
-      (js/React.createElement js/React.Text nil (:text data))))))
-```
-
-Looks like things were working all along, just needed to give some more styling:
-
-```clojure
-(defn widget [data owner]
-  (reify
-    om/IRender
-    (render [this]
 	  (js/React.createElement js/React.View 
 		  (clj->js {:style {:flexDirection "row", 
 			                :margin 40 :backgroundColor "#EEFFEE" 
@@ -88,6 +27,13 @@ Looks like things were working all along, just needed to give some more styling:
 			(clj->js {:style {:flex 1, 
 				              :justifyContent "center"}}) 
 			(:text data))))))
+
+(om/root widget {:text "Hello world!"} {:target 1})
+```
+
+Note, that `:target` value must be congruent to 1 mod 10, as those are the ones reserved by React Native for root views. Otherwise the `om/root` call logs this in Xcode:
+```
+RCTJSLog> "You cannot render into anything but a top root"
 ```
 
 Here is what it looks like:
