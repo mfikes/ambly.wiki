@@ -31,26 +31,9 @@ Note, that `:target` value must be congruent to 1 mod 10, as those are the ones 
 RCTJSLog> "You cannot render into anything but a top root"
 ```
 
-Alternative attempt with a wrapping `View` to try to get it to take up more of the screen, but with same result:
-
-```clojure
-(defn widget [data owner]
-  (reify
-    om/IRender
-    (render [this]
-      (dom/View #js {:style "styles.container"}
-        (dom/Text #js {:style "styles.title"} (:text data))))))
-```
-
-This shows evidence things are being mounted:
-```
-(js/require "ReactIOSMount")
-#js {:instanceCount 2, ....
-```
-
 # Update
 
-With the latest React Native, you now get an error
+With the released React Native, you now get an error
 
 ```
 example=> (om/root widget {:text "Hello world!"} {:target 1})
