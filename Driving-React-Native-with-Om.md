@@ -72,3 +72,20 @@ In [this commit](https://github.com/mfikes/om/commit/f9a329033c70a8d86cff7d47efd
     (render [this]
       (js/React.createElement js/React.Text nil (:text data))))))
 ```
+
+Looks like things were working all along, just needed to give some more styling:
+
+```clojure
+(defn widget [data owner]
+  (reify
+    om/IRender
+    (render [this]
+	  (js/React.createElement js/React.View 
+		  (clj->js {:style {:flexDirection "row", 
+			                :margin 40 :backgroundColor "#EEFFEE" 
+							:justifyContent "center"}})
+        (js/React.createElement js/React.Text 
+			(clj->js {:style {:flex 1, 
+				              :justifyContent "center"}}) 
+			(:text data))))))
+```
