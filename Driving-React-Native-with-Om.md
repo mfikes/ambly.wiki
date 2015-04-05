@@ -1,10 +1,10 @@
 Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]].
 
-Built `"dev"` target in [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), and running `script/jscrepljs` in there.
+Launch Tic Tac Toe example (having it load its JavaScript using the React Native bundler; in the future https://github.com/swannodette/jsx-fun will hopefully lead to us being able to use ClojureScript Closure-based dependency management system.)
 
-Then launch Tic Tac Toe example (loading JavaScript using React Native bundler; in the future https://github.com/swannodette/jsx-fun will hopefully lead to us being able to use ClojureScript dep management system.)
+Clone [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), and run `script/jscrepljs` in there. (This ClojureScript project currently does nothing more than to host a `project.clj` that sets up the needed dependencies.)
 
-Launch Ambly REPL in `clik-clak-joe` (by running `script/jscrepljs` in `clik-clak-joe/ClojureScript`. Then issue:
+Execute the following forms in the Ambly REPL after connecting to Tic Tac Toe:
 
 ```clojure
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
