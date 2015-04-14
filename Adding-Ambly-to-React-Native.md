@@ -1,6 +1,6 @@
 Some notes on exploring how to have both React Native and ClojureScript in same JavaScriptCore, with Ambly connecting.
 
-Note: The approach below was working with the React Native pre-release, but with 0.1.0, https://github.com/facebook/react-native/issues/288 results in ClojureScript being in a separate JavaScriptCore instance from React Native, but James Ide's proposed patch fixes the issue. (Just edit your local copy of React Native to add the dispatch async.)
+Note: The approach below was working with the React Native pre-release, but with 0.1.0, https://github.com/facebook/react-native/issues/288 results in ClojureScript being in a separate JavaScriptCore instance from React Native, but James Ide's proposed patch fixes the issue. (Just edit your local copy of React Native to add the dispatch async as James does [here](https://github.com/ide/react-native/commit/e1620979f19a5780301aff5e747317d139b590aa).)
 
 I created a [small utility class](https://github.com/mfikes/bentho) that helps inject our `JSContext` into React Native.
 
