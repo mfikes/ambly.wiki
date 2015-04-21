@@ -13,4 +13,4 @@ For development builds, only `ABYServer` is required. You can optionally additio
 
 For production builds, neither is required. You can choose to use `ABYContextManager` for managing JavaScriptCore, or you can use any other mechanism to set up JavaScriptCore and load the compiled JavaScript.
 
-For more detail, check out [this blog post](http://blog.fikesfarm.com/posts/2015-03-05-ambly-app-bootstrapping.html) describing the integration of Ambly into a [non-trivial demo app](https://github.com/mfikes/shrimp).
+For more detail, check out how Ambly has been integrated into this [non-trivial demo app](https://github.com/mfikes/shrimp).
