@@ -12,3 +12,5 @@ The Objective-C portion of Ambly has two components that you can integrate into 
 For development builds, only `ABYServer` is required. You can optionally additionally make use of `ABYContextManager` to help set up JavaScriptCore.
 
 For production builds, neither is required. You can choose to use `ABYContextManager` for managing JavaScriptCore, or you can use any other mechanism to set up JavaScriptCore and load the compiled JavaScript.
+
+For more detail, check out [this blog post](http://blog.fikesfarm.com/posts/2015-03-05-ambly-app-bootstrapping.html) describing the integration of Ambly into a [non-trivial demo app](https://github.com/mfikes/shrimp) can be found.
