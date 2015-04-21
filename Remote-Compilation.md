@@ -31,6 +31,8 @@ There are many possible routes to go with WebDAV clients. I've looked at Apache 
 
 Of these options going with plain Apache HttpComponent will likely provide the least amount of hassle in the long run.
 
+Note: For now, OS X is used as a WebDAV client, and the Ambly REPL causes OS X to mount the target WebDAV directory under `/Volumes`. This short-circuits the need to revise the compiler; we simply dynamically set `:output-dir` to the correct mount point on the filesystem.
+
 ### Server
 
 GCDWebServer is a GCD based WebServer that ships with WebDAV support. It is installable via CocoaPods. The project seems active and well maintained and my experience with it so far has been positive. It just works as advertised.
