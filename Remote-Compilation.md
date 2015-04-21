@@ -1,4 +1,4 @@
-When running in the simulator the existing ClojureScript compilation pipeline is simple and satisfactory as illustrated here:
+The initial approach to running in the simulator involved a simple and satisfactory ClojureScript compilation pipeline as illustrated here:
 
 [[images/simulator.png]]
 
