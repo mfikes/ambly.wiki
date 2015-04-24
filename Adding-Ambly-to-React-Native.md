@@ -1,9 +1,5 @@
 Some notes on exploring how to have both React Native and ClojureScript in same JavaScriptCore, with Ambly connecting.
 
-Note: The approach below was working with the React Native pre-release, but with 0.1.0, https://github.com/facebook/react-native/issues/288 results in ClojureScript being in a separate JavaScriptCore instance from React Native, but James Ide's proposed patch fixes the issue. (Just edit your local copy of React Native to add the dispatch async as James does [here](https://github.com/ide/react-native/commit/e1620979f19a5780301aff5e747317d139b590aa).)
-
-Update: Things have evolved, so the approach no longer works with the latest React Native code. I chatted with James Ide in `#reactnative` about the disposition of [#288](https://github.com/facebook/react-native/issues/288), and he indicates that [#652](https://github.com/facebook/react-native/pull/652) needs to be merged. He asked me to comment on that ticket expressing interest, so I did.
-
 I created a [small utility class](https://github.com/mfikes/bentho) that helps inject our `JSContext` into React Native.
 
 Here is how you can run things:
@@ -97,17 +93,26 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 4 n
   // Set up the compiler output directory
   NSURL* compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
   [self createDirectoriesUpTo:compilerOutputDirectory];
-    
+  
   // Set up our context
   self.contextManager = [[ABYContextManager alloc] initWithContext:[[JSContext alloc] init]
                                            compilerOutputDirectory:compilerOutputDirectory];
   [self.contextManager setUpAmblyImportScript];
-    
+  
   // Inject our context into the BTHContextExecutor (it sets the static variable)
   [BTHContextExecutor setContext:self.contextManager.context];
-    
-  // Set React Native to intstantiate our BTHContextExecutor
-  rootView.executorClass = [BTHContextExecutor class];
+  
+  // Set React Native to intstantiate our BTHContextExecutor, doing this by slipping the executorClass
+  // assignement between alloc and initWithBundleURL:moduleProvider:launchOptions:
+  RCTBridge *bridge = [RCTBridge alloc];
+  bridge.executorClass = [BTHContextExecutor class];
+  bridge = [bridge initWithBundleURL:jsCodeLocation
+                      moduleProvider:nil
+                       launchOptions:launchOptions];
+  
+  // Set up a root view using the bridge defined above
+  RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge
+                                                   moduleName:@"TicTacToeApp"];
     
   // NEW CHUNK 2 END ^^^^^^^^^^^^^
 
