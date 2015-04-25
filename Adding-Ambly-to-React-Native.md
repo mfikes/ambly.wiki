@@ -5,9 +5,9 @@ I created a [small utility class](https://github.com/mfikes/bentho) that helps i
 Here is how you can run things:
 
 1. Clone https://github.com/facebook/react-native
-2. Go into `react-native/Examples/TicTacToe` and create `Podfile` with contents as below.
+2. Go into `react-native/Examples/TicTacToe`
 3. (Optional) Do `npm install`. This sets up so that the React Native packager can run.
-4. Do `pod install`.
+4. Create `Podfile` with contents as below and do `pod install`.
 5. Open `TicTacToe.xcworkspace`.
 6. (Optional) In Xcode, navigate to the **Build Phases** for **React.xcodeproj** and add a `#` prior to `nc -w 5 ...` in the **Run Script** to disable the automatic startup of the React Native packager.
 7. Navigate to the **Build Settings** for the **TicTacToe** target and in **Linking > Other Linker Flags** and replace `-ObjC` with `${inherited}`. 
