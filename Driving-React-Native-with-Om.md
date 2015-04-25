@@ -32,7 +32,7 @@ After connecting to the Tic Tac Toe app, execute the following forms in the Ambl
 If you then click on the iOS simulator, here is what it looks like:
 ![](https://pbs.twimg.com/media/CBxa-3qWYAAyldb.png)
 
-Note: This reliably works on my Mac Pro, but I have an older laptop that instead reliably fails with:
+Note: Sometimes this fails with:
 ```
 example=> (om/root widget {:text "Hello from ClojureScript!"} {:target 0})
 Error: Invariant Violation: _registerComponent(...): Target container is not a DOM element.
