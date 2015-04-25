@@ -4,7 +4,7 @@ Launch Tic Tac Toe example (having it load its JavaScript using the React Native
 
 Clone [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), `cd` to `clik-clak-joe/ClojureScript` and run `script/jscrepljs` to start the Ambly REPL. (This ClojureScript project currently does nothing more than to host a `project.clj` that sets up the needed dependencies.)
 
-Execute the following forms in the Ambly REPL after connecting to Tic Tac Toe:
+After connecting to the Tic Tac Toe app, execute the following forms in the Ambly REPL:
 
 ```clojure
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
@@ -34,5 +34,5 @@ Note, that `:target` value must be congruent to 1 mod 10, as those are the ones 
 RCTJSLog> "You cannot render into anything but a top root"
 ```
 
-Here is what it looks like:
+If you then click on the iOS simulator, here is what it looks like:
 ![](https://pbs.twimg.com/media/CBxa-3qWYAAyldb.png)
