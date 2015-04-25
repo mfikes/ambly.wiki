@@ -26,7 +26,7 @@ After connecting to the Tic Tac Toe app, execute the following forms in the Ambl
 				              :justifyContent "center"}}) 
 			(:text data))))))
 
-(om/root widget {:text "Hello world!"} {:target 1})
+(om/root widget {:text "Hello from ClojureScript!"} {:target 1})
 ```
 
 Note, that `:target` value must be congruent to 1 mod 10, as those are the ones reserved by React Native for root views. Otherwise the `om/root` call logs this in Xcode:
