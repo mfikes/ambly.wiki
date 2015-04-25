@@ -7,12 +7,15 @@ Clone [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), `cd
 After connecting to the Tic Tac Toe app, execute the following forms in the Ambly REPL:
 
 ```clojure
+;; Need to set js/React first so that Om can load
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
 
+;; Load Om
 (ns example
   (:require [om.core :as om]
             [om.dom :as dom]))
 
+;; Reset js/React back as the form above loads in an different React
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
 
 (defn widget [data owner]
