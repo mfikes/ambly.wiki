@@ -29,10 +29,5 @@ After connecting to the Tic Tac Toe app, execute the following forms in the Ambl
 (om/root widget {:text "Hello from ClojureScript!"} {:target 1})
 ```
 
-Note, that `:target` value must be congruent to 1 mod 10, as those are the ones reserved by React Native for root views. Otherwise the `om/root` call logs this in Xcode:
-```
-RCTJSLog> "You cannot render into anything but a top root"
-```
-
 If you then click on the iOS simulator, here is what it looks like:
 ![](https://pbs.twimg.com/media/CBxa-3qWYAAyldb.png)
