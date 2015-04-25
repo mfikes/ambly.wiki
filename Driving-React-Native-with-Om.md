@@ -36,3 +36,5 @@ After connecting to the Tic Tac Toe app, execute the following forms in the Ambl
 
 If you then click on the iOS simulator, here is what it looks like:
 ![](https://pbs.twimg.com/media/CBxa-3qWYAAyldb.png)
+
+Watch a demo of more extensive interactions [here](http://youtu.be/Dt2zNemLCCk).
