@@ -23,7 +23,7 @@ pod 'Bentho', :git => 'https://github.com/mfikes/bentho.git'
 
 Then revise Tic Tac Toe `AppDelegate` to look like a mixture of original and Ambly Demo. 
 
-The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 4 new hunks inserted as marked below.
+The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from editing as per below:
 
 ```objective-c
 /**
@@ -84,9 +84,13 @@ The `AppDelegate` below is the same as for the Tic Tac Toe sample apart from 4 n
   // and uncomment the next following line
   // jsCodeLocation = [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
 
-  RCTRootView *rootView = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation
-                                                      moduleName:@"TicTacToeApp"
-                                                   launchOptions:launchOptions];
+  // DELETE OR COMMENT THIS vvvvvvvvv
+
+  //RCTRootView *rootView = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation
+  //                                                    moduleName:@"TicTacToeApp"
+  //                                                 launchOptions:launchOptions];
+
+  // DELETE OR COMMENT THIS ^^^^^^^^^
 
   // NEW CHUNK 2 START vvvvvvvvvvv
 
