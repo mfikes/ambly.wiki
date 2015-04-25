@@ -1,4 +1,4 @@
-Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]], doing the bits marked as optional, so that the React Native bundler is set up.
+Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]], so that the React Native bundler is set up.
 
 Launch Tic Tac Toe example (having it load its JavaScript using the React Native bundler; in the future https://github.com/swannodette/jsx-fun will hopefully lead to us being able to use ClojureScript Closure-based dependency management system.)
 
