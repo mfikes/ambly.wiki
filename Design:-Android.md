@@ -1,6 +1,6 @@
 # Overview
 
-React Native may become available for Android in September [(reference)](https://github.com/facebook/react-native/issues/255).
+React Native may become available for Android around September [(reference)](https://github.com/facebook/react-native/issues/255).
 
 Is it possible to support the same architecture (TCP, WebDAV, mDNS, device-side integration) on Android so that it essentially looks just like the current iOS approach?
 
