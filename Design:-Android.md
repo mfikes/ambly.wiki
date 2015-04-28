@@ -35,4 +35,4 @@ Ubuntu has `mount.davfs`, but permissions need to be sorted. (I manually mounted
 <img src="https://pbs.twimg.com/media/CDo4acQWEAA0SPn.png"/>
 
 ## Windows
-TBD
+TBD. Assuming WebDAV client also exists for Windows.
