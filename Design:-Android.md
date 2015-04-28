@@ -1,3 +1,9 @@
+# Overview
+
+React Native may become available for Android in September.
+
+Is it possible to support the same architecture (TCP, WebDAV, mDNS, device-side integration) on Android so that it essentially looks just like the current iOS approach?
+
 # Device-Side
 
 ## WebDAV Server
