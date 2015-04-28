@@ -4,6 +4,8 @@ React Native may become available for Android in September [(reference)](https:/
 
 Is it possible to support the same architecture (TCP, WebDAV, mDNS, device-side integration) on Android so that it essentially looks just like the current iOS approach?
 
+Note that perhaps the ClojureScript compiler could itself directly support WebDAV (thus avoiding different OS-specific WebDAV client solutions), but Ambly itself also writes to the WebDAV directory.
+
 # Device-Side
 
 ## WebDAV Server
