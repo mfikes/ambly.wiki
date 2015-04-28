@@ -14,6 +14,8 @@ jmDNS appears to work too: http://home.heeere.com/tech-androidjmdns.html
 ## JavaScript Engine
 Use JavaScriptCore. (This is what React Native appears to be doing and makes stacktrace parsing simpler.)
 
+How do you actually access it? Use a WebView? http://developer.android.com/guide/webapps/webview.html
+
 # REPL-Side
 
 ## OS X
