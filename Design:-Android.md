@@ -12,7 +12,7 @@ mDNS builtin: http://developer.android.com/training/connect-devices-wirelessly/n
 jmDNS appears to work too: http://home.heeere.com/tech-androidjmdns.html
 
 ## JavaScript Engine
-Use JavaScriptCore. (This is what React Native appears to be doing and makes stacktrace parsing simpler.)
+Use JavaScriptCore? React Native team hasn't yet decided which engine to use. (IRC with Christopher Chedeau on 28-Apr: Facebook hasn't yet decided. Playing with different ones. Favor JavaScriptCore but have to sort out legal.)
 
 How do you actually access it? Use a WebView? http://developer.android.com/guide/webapps/webview.html
 
