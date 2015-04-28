@@ -4,6 +4,8 @@
 
 Milton? http://milton.io
 
+Perhaps Jackrabbit can be made to work. (Example client use http://www.codeitive.com/0NJjVkqWPU/webdav-with-jackrabbit-lib-on-android.html)
+
 ## mDNS
 
 mDNS builtin: http://developer.android.com/training/connect-devices-wirelessly/nsd.html
