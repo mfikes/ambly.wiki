@@ -2,7 +2,7 @@
 
 ## WebDAV Server
 
-Milton? http://milton.io
+Milton? http://milton.io WebDAV level 1 is free. Is that sufficient?
 
 Perhaps Jackrabbit can be made to work. (Example client use http://www.codeitive.com/0NJjVkqWPU/webdav-with-jackrabbit-lib-on-android.html)
 
