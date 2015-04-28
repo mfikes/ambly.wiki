@@ -1,12 +1,12 @@
 # Device-Side
 
-## WebDAV
+## WebDAV Server
 
 Milton? http://milton.io
 
 Perhaps Jackrabbit can be made to work. (Example client use http://www.codeitive.com/0NJjVkqWPU/webdav-with-jackrabbit-lib-on-android.html)
 
-## mDNS
+## mDNS / Bonjour Advertisement
 
 mDNS builtin: http://developer.android.com/training/connect-devices-wirelessly/nsd.html
 jmDNS appears to work too: http://home.heeere.com/tech-androidjmdns.html
