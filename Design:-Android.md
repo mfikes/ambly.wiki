@@ -20,7 +20,7 @@ Should just work.
 ## Linux
 Ubuntu has `mount.davfs`, but permissions need to be sorted. (I manually mounted iOS and authenticated as "Guest" to make it work.) jmDNS verified as working. 
 
-<img src="http://pic.twitter.com/m8xf2sXNIA" width="200px"/>
+<img src="https://pbs.twimg.com/media/CDo4acQWEAA0SPn.png"/>
 
 ## Windows
 TBD
