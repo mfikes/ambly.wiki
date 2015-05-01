@@ -2,7 +2,7 @@ Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]], so 
 
 Launch Tic Tac Toe example (having it load its JavaScript using the React Native bundler; in the future https://github.com/swannodette/jsx-fun will hopefully lead to us being able to use ClojureScript Closure-based dependency management system.
 
-Clone the Ambly project and do a `lein install` in the `Clojure` directory to install a snapshot locally.
+Clone the Ambly project and do a `lein install` in its `Clojure` directory to install a snapshot locally.
 
 Clone [this ClojureScript project](https://github.com/mfikes/clik-clak-joe), `cd` to `clik-clak-joe/ClojureScript` and run `script/jscrepljs` to start the Ambly REPL. (This ClojureScript project currently does nothing more than to host a `project.clj` that sets up the needed dependencies.)
 
