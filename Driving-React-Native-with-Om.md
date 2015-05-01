@@ -1,6 +1,6 @@
 Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]], so that the React Native bundler is set up.
 
-Launch Tic Tac Toe example (having it load its JavaScript using the React Native bundler.
+Launch Tic Tac Toe example (having it load its JavaScript using the React Native bundler).
 
 Note: In the future https://github.com/swannodette/jsx-fun will hopefully lead to us being able to use ClojureScript Closure-based dependency management system. This appears to be a component of this [GSoC](http://www.google-melange.com/gsoc/project/details/google/gsoc2015/mneise/5668600916475904) project, covered under [CLJS-1177](http://dev.clojure.org/jira/browse/CLJS-1177), [CLJS-1092](http://dev.clojure.org/jira/browse/CLJS-1092), and other tickets.
 
