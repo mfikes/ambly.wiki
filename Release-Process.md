@@ -1,0 +1,22 @@
+Ambly involves deployment to both CocoaPods and Clojars.
+
+# Preparation
+1. Update the main `README.md` with the new CocoaPods version (the bit that reads `pod "Ambly", "~> x.y.0"`)
+2. Update `Clojure/project.clj` with the new version (2nd argument to `defproject`).
+3. Update the Ambly Demo app version to match (not critical to do this, but can be done with Xcode).
+4. Push all changes to GitHub
+5. Add a new release in GitHub.
+
+# Deployment to Clojars
+
+In the `Clojure` directory: 
+```
+lein deploy clojars
+```
+
+# Deployment to CocoaPods
+In the top-level directory:
+```
+pod spec lint Ambly.podspec 
+pod trunk push Ambly.podspec
+```
