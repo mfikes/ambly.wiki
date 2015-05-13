@@ -4,7 +4,7 @@ I created a [small utility class](https://github.com/mfikes/bentho) that helps i
 
 Here is how you can run things:
 
-1. Clone https://github.com/facebook/react-native
+1. Clone https://github.com/facebook/react-native (last tested with [this commit](https://github.com/facebook/react-native/commit/5b01e41b24114371260f8314491bf9e3431e5b1c))
 2. Go into `react-native/Examples/TicTacToe`
 3. (Optional) Do `npm install`. This sets up so that the React Native packager can run.
 4. Create `Podfile` with contents as below and do `pod install`.
