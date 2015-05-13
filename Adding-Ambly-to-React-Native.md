@@ -17,7 +17,7 @@ Here is how you can run things:
 source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
 
-pod 'Ambly', :git => 'https://github.com/omcljs/ambly.git'
+pod "Ambly", "~> 0.1.0"
 pod 'Bentho', :git => 'https://github.com/mfikes/bentho.git'
 ```
 
