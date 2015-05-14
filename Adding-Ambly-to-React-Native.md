@@ -18,7 +18,7 @@ source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
 
 pod "Ambly", "~> 0.1.0"
-pod 'Bentho', :git => 'https://github.com/mfikes/bentho.git'
+pod "Bentho", "~> 0.1.0"
 ```
 
 Then revise Tic Tac Toe `AppDelegate` to look like a mixture of original and Ambly Demo. 
