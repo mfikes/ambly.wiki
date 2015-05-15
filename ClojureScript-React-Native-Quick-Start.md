@@ -169,7 +169,7 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
 (om/root widget {:text "Hello from ClojureScript!"} {:target 1})
 ```
 Also, add a file `src/awesome_project/pre_om.cljs`
-```
+```clojure
 (ns awesome-project.pre-om)
 
 ;; Need to set js/React first so that Om can load
