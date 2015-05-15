@@ -11,13 +11,13 @@
 ## React Native ##
 * [[ClojureScript React Native Quick Start]]
 
+## Older React Native ##
+* [[Adding Ambly to React Native]]
+* [[Driving React Native with Om]]
+* [[React Native Obj C Integration]]
+
 ## Android ##
 * [[Design: Android]]
 
 ## Admin ##
 * [[Release Process]]
-
-## Older ##
-* [[Adding Ambly to React Native]]
-* [[Driving React Native with Om]]
-* [[React Native Obj C Integration]]
