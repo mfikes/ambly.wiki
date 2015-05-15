@@ -229,7 +229,7 @@ Then if you click in the simulator again, it will refresh with the new string.
 
 ## Ambly Start Script
 
-To make it easier to start the Ambly REPL you could add a script somewhere in your project with the following contents. This script additionally check for `rlwrap` (which adds keyboard input editing and history support) and uses it if installed.
+To make it easier to start the Ambly REPL you could add a script somewhere in your project with the following contents. This script additionally checks for `rlwrap` (which adds keyboard input editing and history support) and uses it if installed.
 
 ```
 #!/bin/bash
