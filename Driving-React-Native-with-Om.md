@@ -17,10 +17,8 @@ If you then click on the iOS simulator, here is what it looks like:
 
 Watch a demo of more extensive interactions:
 
-[![Extensive Demo](https://www.youtube.com/watch?v=Dt2zNemLCCk/0.jpg)](https://www.youtube.com/watch?v=Dt2zNemLCCk "Driving React Native with ClojureScript / Om")
+[![Extensive Demo](http://img.youtube.com/vi/Dt2zNemLCCk/0.jpg)](https://www.youtube.com/watch?v=Dt2zNemLCCk "Driving React Native with ClojureScript / Om")
 
 A more extensive app (Luke VanderHart's Quantum Tic Tac Toe) is [here](https://github.com/mfikes/qttt) along with a demo video:
 
-[![QTTT](https://www.youtube.com/watch?v=7HtOTzllwTY/0.jpg)](https://www.youtube.com/watch?v=7HtOTzllwTY "Quantum Tic Tac Toe React Native Port ")
-
-[![Bocko Demo](http://img.youtube.com/vi/piJPrP3BKIk/0.jpg)](http://www.youtube.com/watch?v=piJPrP3BKIk "Bocko Clojure simple graphics")
+[![QTTT](http://img.youtube.com/vi/7HtOTzllwTY/0.jpg)](https://www.youtube.com/watch?v=7HtOTzllwTY "Quantum Tic Tac Toe React Native Port")
