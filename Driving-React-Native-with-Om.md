@@ -15,6 +15,10 @@ After connecting to the Tic Tac Toe app, execute the following form in the Ambly
 If you then click on the iOS simulator, here is what it looks like:
 ![](https://pbs.twimg.com/media/CBxa-3qWYAAyldb.png)
 
-Watch a demo of more extensive interactions [here](http://youtu.be/Dt2zNemLCCk).
+Watch a demo of more extensive interactions:
 
-A more extensive app (Luke VanderHart's Quantum Tic Tac Toe) is [here](https://github.com/mfikes/qttt) along with a [demo video](https://youtu.be/7HtOTzllwTY).
+[![Extensive Demo](https://www.youtube.com/watch?v=Dt2zNemLCCk/0.jpg)](https://www.youtube.com/watch?v=Dt2zNemLCCk "Driving React Native with ClojureScript / Om")
+
+A more extensive app (Luke VanderHart's Quantum Tic Tac Toe) is [here](https://github.com/mfikes/qttt) along with a demo video:
+
+[![QTTT](https://www.youtube.com/watch?v=7HtOTzllwTY/0.jpg)](https://www.youtube.com/watch?v=7HtOTzllwTY "Quantum Tic Tac Toe React Native Port ")
