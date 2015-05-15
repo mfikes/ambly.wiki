@@ -16,3 +16,5 @@ If you then click on the iOS simulator, here is what it looks like:
 ![](https://pbs.twimg.com/media/CBxa-3qWYAAyldb.png)
 
 Watch a demo of more extensive interactions [here](http://youtu.be/Dt2zNemLCCk).
+
+A more extensive app (Luke VanderHart's Quantum Tic Tac Toe) is [here](https://github.com/mfikes/qttt) along with a [demo video](https://youtu.be/7HtOTzllwTY).
