@@ -22,3 +22,5 @@ Watch a demo of more extensive interactions:
 A more extensive app (Luke VanderHart's Quantum Tic Tac Toe) is [here](https://github.com/mfikes/qttt) along with a demo video:
 
 [![QTTT](https://www.youtube.com/watch?v=7HtOTzllwTY/0.jpg)](https://www.youtube.com/watch?v=7HtOTzllwTY "Quantum Tic Tac Toe React Native Port ")
+
+[![Bocko Demo](http://img.youtube.com/vi/piJPrP3BKIk/0.jpg)](http://www.youtube.com/watch?v=piJPrP3BKIk "Bocko Clojure simple graphics")
