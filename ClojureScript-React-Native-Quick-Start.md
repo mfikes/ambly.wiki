@@ -60,6 +60,7 @@ Now, we want to modify the `AppDelegate` so that it sets things up for Ambly whe
 @end
 ```
 
+## Root View Initialization 
 Within `application:didFinishLaunchingWithOptions:` find the lines that set up the root view:
 ```objectivec
   RCTRootView *rootView = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation
@@ -92,6 +93,8 @@ Replace this with code that sets up a root view in such a way that Ambly can acc
   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge
                                                    moduleName:@"AwesomeProject"];
 ```
+
+## Helper Methods
 The code above uses a couple of helper methods that you can add prior to `@end` in the `AppDelegate` implementation:
 ```objectivec
 - (NSURL *)privateDocumentsDirectory
@@ -115,6 +118,8 @@ The code above uses a couple of helper methods that you can add prior to `@end` 
         }
     }
 }
+
+## REPL Server Startup
 ```
 All that remains is to add a bit of code that starts up the Ambly REPL support when the app launches. Add this code to the end of `application:didFinishLaunchingWithOptions:`, prior to the `return YES;` statement:
 ```objectivec
@@ -268,9 +273,14 @@ lein cljsbuild once dev
 
 This will cause the ClojureScript compiler to emit its JavaScript into `target/out`. To bundle this output with your app, using the OS X Finder, drag the `target/out` directory into the `AwesomeProject` tree in the Xcode project navigator. You can drop it anywhere; adjacent to the existing `main.jsbundle` is fine. Make sure _Copy items if needed_ is not checked, and that _Create folder references_ is chosen.
 
-Now it is just a matter of having this code loaded when the app launches. If we are compiling using `:optimizations :advanced`, then it is a simple matter of having JavaScriptCore load the single JavaScript file, but for `:optimizations :none` in order to support interactive development, we have the app copy all files from the bundle into the compiler output directory so that you can then continue to work with the REPL.
+Now it is just a matter of having this code loaded when the app launches. If we are compiling using `:optimizations :advanced`, then it is a simple matter of having JavaScriptCore load the single JavaScript file, but for `:optimizations :none`, in order to support interactive development, we have the app copy all files from the bundle into the compiler output directory so that you can then continue to work with the REPL.
 
-Replace the "root view initialization" implementation in  `application:didFinishLaunchingWithOptions:` with code that will accomplish this additional goal: 
+This is done by:
+
+1. Making use of `[NSFileManager copyItemAtPath:toPath:error]` to copy the bundle to the compiler output directory.
+2. Making use of `[ABYContextManager bootstrapWithDepsFilePath:googBasePath].
+
+Replace the _Root View Initialization_ implementation in  `application:didFinishLaunchingWithOptions:` with code that will accomplish these additional goals: 
 
 ```objectivec
   // Set up the ClojureScript compiler output directory
