@@ -129,7 +129,7 @@ All that remains is to add a bit of code that starts up the Ambly REPL support w
 
 # Set up ClojureScript Project
 
-Within `AwesomeProject`, make a `ClojureScript` subdirectory within that subdirectory:
+Within the `AwesomeProject` directory, make a `ClojureScript` subdirectory, and within that subdirectory do:
 ```
 lein new awesome-project
 ```
