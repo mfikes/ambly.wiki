@@ -372,8 +372,8 @@ This makes use of three more helper functions that need to be added to `AppDeleg
 }
 ```
 
-Additionally, you need to revise `AppDelegate.h` to add the `NSFileManagerDelegate` to `AppDelegate`.
+Additionally, you need to revise `AppDelegate.h` to indicate that `AppDelegate` satisfies the `NSFileManagerDelegate` protocol (just add it after `UIApplicationDelegate`).
 
-Now if you launch the app and then click on it you should see the "Hello from ClojureScript!" UI.
+Now if you launch the app and then click on it you should see the "Hello from ClojureScript!" UI, even without being connected with a REPL. You can additionally connect with the Ambly REPL with the app set up this way and make runtime changes post-app-launch.
 
 If building an app for release mode, much of the above can involve `#ifdef DEBUG` conditional compilation to omit the `ABYServer` Ambly REPL server implementation, load the single minified file, etc.
