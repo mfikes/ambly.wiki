@@ -15,7 +15,7 @@ as described at React Native [Getting Started](http://facebook.github.io/react-n
 
 Next, we will set things up so that the [Ambly](https://github.com/omcljs/ambly) iOS ClojureScript REPL can be used for development with this project. To do this, we will use [CocoaPods](https://cocoapods.org).
 
-Go into the `AwesomeProject` and create a `Podfile` file with the following contents:
+Go into the `AwesomeProject` directory and create a `Podfile` file with the following contents:
 
 ```
 source 'https://github.com/CocoaPods/Specs.git'
