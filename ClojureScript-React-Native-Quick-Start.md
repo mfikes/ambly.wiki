@@ -266,7 +266,7 @@ Now build the project using:
 lein cljsbuild once dev
 ```
 
-This will cause the ClojureScript compiler to emit its JavaScript into `target/out`. To bundle this output with your app, using the OS X Finder, drag the `out` directory into the `AwesomeProject` tree in the Xcode project navigator. You can drop it anywhere; adjacent to the existing `main.jsbundle` is fine. Make sure _Copy items if needed_ is not checked, and that _Create folder references_ is chosen.
+This will cause the ClojureScript compiler to emit its JavaScript into `target/out`. To bundle this output with your app, using the OS X Finder, drag the `target/out` directory into the `AwesomeProject` tree in the Xcode project navigator. You can drop it anywhere; adjacent to the existing `main.jsbundle` is fine. Make sure _Copy items if needed_ is not checked, and that _Create folder references_ is chosen.
 
 Now it is just a matter of having this code loaded when the app launches. If we are compiling using `:optimizations :advanced`, then it is a simple matter of having JavaScriptCore load the single JavaScript file, but for `:optimizations :none` in order to support interactive development, we have the app copy all files from the bundle into the compiler output directory so that you can then continue to work with the REPL.
 
