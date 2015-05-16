@@ -1,3 +1,5 @@
+*Note*: See this instead: [ClojureScript-React-Native-Quick-Start](https://github.com/omcljs/ambly/wiki/ClojureScript-React-Native-Quick-Start).
+
 Using Tic Tac Toe example app as set up in [[Adding Ambly to React Native]], so that the React Native packager is set up.
 
 Launch Tic Tac Toe example (having it load its JavaScript using the React Native bundler).
