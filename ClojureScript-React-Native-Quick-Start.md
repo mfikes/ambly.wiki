@@ -330,7 +330,7 @@ Replace the "root view initialization" implementation in  `application:didFinish
   });
 ```
 
-This makes use of a couple more helper functions that need to be added to `AppDelegate`:
+This makes use of three more helper functions that need to be added to `AppDelegate`:
 ```objectivec
 -(void)requireAppNamespaces:(JSContext*)context
 {
