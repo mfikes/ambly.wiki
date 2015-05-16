@@ -1,4 +1,4 @@
-*Note*: See this instead: [ClojureScript-React-Native-Quick-Start](https://github.com/omcljs/ambly/wiki/ClojureScript-React-Native-Quick-Start).
+*Note*: See this instead: [ClojureScript React Native Quick Start](https://github.com/omcljs/ambly/wiki/ClojureScript-React-Native-Quick-Start).
 
 Some notes on exploring how to have both React Native and ClojureScript in same JavaScriptCore, with Ambly connecting.
 
