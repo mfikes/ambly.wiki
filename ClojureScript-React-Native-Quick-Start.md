@@ -252,7 +252,7 @@ $COMMAND trampoline run -m clojure.main -e \
 
 The above gets you to a working REPL. But, you may want to build an app that automatically runs your ClojureScript code upon launch.
 
-To do this, first set up things so that your code can be compiled. Edit your `project.clj` and add `cljsbuild` support
+To do this, first set up things so that your code can be compiled. Edit your `project.clj` and add `cljsbuild` support:
 ```clojure
   :plugins [[lein-cljsbuild "1.0.5"]]
   :cljsbuild {:builds {:dev {:source-paths ["src"]
@@ -261,12 +261,12 @@ To do this, first set up things so that your code can be compiled. Edit your `pr
                                         :optimizations :none}}}}
 ```
 
-Now build the project using 
+Now build the project using: 
 ```
 lein cljsbuild once dev
 ```
 
-This will cause the ClojureScript compiler to emit its JavaScript into `target/out`. To bundle this output with your app, using the OS X Finder, drag the `out` directory into `AwesomeProject` in the Xcode project navigator. Make sure _Copy items if needed_ is not checked, and that _Create folder references_ is chosen.
+This will cause the ClojureScript compiler to emit its JavaScript into `target/out`. To bundle this output with your app, using the OS X Finder, drag the `out` directory into the `AwesomeProject` tree in the Xcode project navigator. You can drop it anywhere; adjacent to the existing `main.jsbundle` is fine. Make sure _Copy items if needed_ is not checked, and that _Create folder references_ is chosen.
 
 Now it is just a matter of having this code loaded when the app launches. If we are compiling using `:optimizations :advanced`, then it is a simple matter of having JavaScriptCore load the single JavaScript file, but for `:optimizations :none` in order to support interactive development, we have the app copy all files from the bundle into the compiler output directory so that you can then continue to work with the REPL.
 
