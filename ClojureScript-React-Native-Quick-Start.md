@@ -279,6 +279,7 @@ This is done by:
 
 1. Making use of `[NSFileManager copyItemAtPath:toPath:error]` to copy the bundle to the compiler output directory.
 2. Making use of `[ABYContextManager bootstrapWithDepsFilePath:googBasePath].
+3. Explicitly loading our "top level" ClojureScript namespace(s) (and optionally calling any `^:export`ed init methods).
 
 Replace the _Root View Initialization_ implementation in  `application:didFinishLaunchingWithOptions:` with code that will accomplish these additional goals: 
 
@@ -339,6 +340,8 @@ Replace the _Root View Initialization_ implementation in  `application:didFinish
     //[initFn callWithArguments:@[]];
   });
 ```
+
+Note that the code above loads the namespace within a `dispatch_after` block; this allows React Native to make use of the event loop to load independently first.
 
 This makes use of three more helper functions that need to be added to `AppDelegate`:
 ```objectivec
