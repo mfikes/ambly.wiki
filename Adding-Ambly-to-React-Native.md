@@ -1,3 +1,5 @@
+Note: See this instead https://github.com/omcljs/ambly/wiki/ClojureScript-React-Native-Quick-Start
+
 Some notes on exploring how to have both React Native and ClojureScript in same JavaScriptCore, with Ambly connecting.
 
 I created a [small utility class](https://github.com/mfikes/bentho) that helps inject our `JSContext` into React Native.
