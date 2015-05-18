@@ -156,8 +156,7 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
 
 (ns awesome-project.core
-  (:require [om.core :as om]
-            [om.dom :as dom]))
+  (:require [om.core :as om]))
 
 ;; Reset js/React back as the form above loads in an different React
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
