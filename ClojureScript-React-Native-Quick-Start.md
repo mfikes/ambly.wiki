@@ -127,10 +127,7 @@ All that remains is to add a bit of code that starts up the Ambly REPL support w
   // Now that React Native has been initialized, fire up our REPL server
   self.replServer = [[ABYServer alloc] initWithContext:self.contextManager.context
                                compilerOutputDirectory:compilerOutputDirectory];
-  BOOL successful = [self.replServer startListening];
-  if (!successful) {
-      NSLog(@"Failed to start REPL server.");
-  }
+  [self.replServer startListening];
 ```
 
 # Set up ClojureScript Project
