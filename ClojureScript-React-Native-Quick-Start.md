@@ -154,10 +154,10 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
   (:require [awesome-project.pre-om]
             [om.core :as om]
             [om.dom :as dom]))
-
+ 
 ;; Reset js/React back as the form above loads in an different React
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
-
+ 
 (defn widget [data owner]
   (reify
     om/IRender
@@ -172,7 +172,14 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
                              :justifyContent "center"}} 
             (:text data))))))
 
-(om/root widget {:text "Hello from ClojureScript!"} {:target 1})
+(defonce app-state (atom {:text "Hello from ClojureScript!"}))
+ 
+(om/root widget app-state {:target 1})
+ 
+;; Temporary workaround to get the UI to update when updating
+;; app-state, without needing to click in the simulator
+(defn render-me [] (.requestAnimationFrame js/window render-me))
+(render-me)
 ```
 Also, add a file `src/awesome_project/pre_om.cljs`
 ```clojure
@@ -225,13 +232,11 @@ Then load the `awesome-project.core` namespace:
 
 If you now click in the simulator you should see "Hello from ClojureScript!"
 
-You can then edit the source in `src/awesome_project/core.cljs`, perhaps to display a different string, and then, in the Ambly REPL:
+You can then update the `app-state` atom to display a different string:
 
 ```clojure
-(require 'awesome-project.core :reload)
+(swap! awesome-project.core/app-state assoc :text "Hello again!")
 ```
-
-Then if you click in the simulator again, it will refresh with the new string.
 
 ## Ambly Start Script
 
