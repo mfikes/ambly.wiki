@@ -175,11 +175,6 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
 (defonce app-state (atom {:text "Hello from ClojureScript!"}))
  
 (om/root widget app-state {:target 1})
- 
-;; Temporary workaround to get the UI to update when updating
-;; app-state, without needing to click in the simulator
-(defn render-me [] (.requestAnimationFrame js/window render-me))
-(render-me)
 ```
 Also, add a file `src/awesome_project/pre_om.cljs`
 ```clojure
@@ -224,6 +219,14 @@ To quit, type: :cljs/quit
 cljs.user=> 
 
 ```
+
+> **Note**: In order to work around an issue which requires you to
+> click within the simulator in order to have the view hierarchy
+> rendered in order to reflect changes, execute the following form:
+> ```clojure
+> ((fn render []
+>   (.requestAnimationFrame js/window render)))
+> ```
 
 Then load the `awesome-project.core` namespace:
 ```clojure
