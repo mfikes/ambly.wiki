@@ -78,7 +78,7 @@ Replace this with code that sets up a root view in such a way that Ambly can acc
                                            compilerOutputDirectory:compilerOutputDirectory];
   [self.contextManager setUpAmblyImportScript];
 
-  // Inject our context into the BTHContextExecutor (it sets the static variable)
+  // Inject our context into the BTHContextExecutor
   [BTHContextExecutor setContext:self.contextManager.context];
 
   // Set React Native to intstantiate our BTHContextExecutor, doing this by slipping the executorClass
