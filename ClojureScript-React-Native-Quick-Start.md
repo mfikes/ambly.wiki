@@ -234,6 +234,12 @@ You can then update the `app-state` atom to display a different string:
 (swap! awesome-project.core/app-state assoc :text "Hello again!")
 ```
 
+Update the rendering code in `core.cljs` (say, revise the `:backgroundColor` of the top-level View element), and then save the file and dynamically reload it:
+```
+(require 'awesome-project.core :reload)
+```
+The change should be immediately reflected in the simulator.
+
 ## Ambly Start Script
 
 To make it easier to start the Ambly REPL you could add a script somewhere in your project with the following contents. This script additionally checks for `rlwrap` (which adds keyboard input editing and history support) and uses it if installed.
