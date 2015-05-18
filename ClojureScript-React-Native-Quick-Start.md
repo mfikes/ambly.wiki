@@ -242,6 +242,8 @@ You can then update the `app-state` atom to display a different string:
 
 To make it easier to start the Ambly REPL you could add a script somewhere in your project with the following contents. This script additionally checks for `rlwrap` (which adds keyboard input editing and history support) and uses it if installed.
 
+This script must be executed from `AwesomeProject/ClojureScript/awesome-project` (where `project.clj` resides). So, it could be placed in `AwesomeProject/ClojureScript/awesome-project/script/repl`, for example, and started by executing `script/repl`.
+
 ```
 #!/bin/bash
 
