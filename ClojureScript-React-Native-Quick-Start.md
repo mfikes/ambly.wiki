@@ -150,38 +150,35 @@ Go into the resulting `awesome-project` directory, and edit the `project.clj` fi
 
 Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and replace its contents with a simple "Hello World!"-style Om UI:
 ```clojure
+(ns awesome-project.core)
+
+;; Need to set js/React first so that Om can load
+(set! js/React (js/require "react-native/Libraries/react-native/react-native"))
+
 (ns awesome-project.core
-  (:require [awesome-project.pre-om]
-            [om.core :as om]
+  (:require [om.core :as om]
             [om.dom :as dom]))
- 
+
 ;; Reset js/React back as the form above loads in an different React
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
- 
+
 (defn widget [data owner]
   (reify
     om/IRender
     (render [this]
-      (js/React.createElement js/React.View 
-          #js {:style #js {:flexDirection "row", 
-                           :margin 40 
-                           :backgroundColor "#EEFFEE" 
+      (js/React.createElement js/React.View
+          #js {:style #js {:flexDirection "row",
+                           :margin 40
+                           :backgroundColor "#EEFFEE"
                            :justifyContent "center"}}
-        (js/React.createElement js/React.Text 
-            #js {:style #js {:flex 1, 
-                             :justifyContent "center"}} 
+        (js/React.createElement js/React.Text
+            #js {:style #js {:flex 1,
+                             :justifyContent "center"}}
             (:text data))))))
 
 (defonce app-state (atom {:text "Hello from ClojureScript!"}))
- 
-(om/root widget app-state {:target 1})
-```
-Also, add a file `src/awesome_project/pre_om.cljs`
-```clojure
-(ns awesome-project.pre-om)
 
-;; Need to set js/React first so that Om can load
-(set! js/React (js/require "react-native/Libraries/react-native/react-native"))
+(om/root widget app-state {:target 1})
 ```
 
 The ClojureScript compiler doesn't yet have the support needed to consume the CommonJS and JSX artifacts that are used by React Native, so we instead rely on the app using the React Native packager. Owing to subtle issues with the way Om then loads, we have the code above perform a trick where we set `js/React`, load Om, and then set it back to the one being used by React Native. This odd approach will likely go away as the ClosureScript compiler gains the ability to directly consume the artifacts, but this gets us by for now.
