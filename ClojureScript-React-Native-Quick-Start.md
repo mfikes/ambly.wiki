@@ -187,7 +187,7 @@ The ClojureScript compiler doesn't yet have the support needed to consume the Co
 
 Run the project in Xcode on one of the simulators.
 
-Then start up the Clojure REPL by running the following from within the `AwesomeProject/ClojureScript` directory:
+Then start up the Clojure REPL by running the following from within the `AwesomeProject/ClojureScript/awesome-project` directory:
 ```
 lein repl
 ```
