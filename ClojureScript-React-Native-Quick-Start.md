@@ -118,9 +118,10 @@ The code above uses a couple of helper methods that you can add prior to `@end` 
         }
     }
 }
+```
 
 ## REPL Server Startup
-```
+
 All that remains is to add a bit of code that starts up the Ambly REPL support when the app launches. Add this code to the end of `application:didFinishLaunchingWithOptions:`, prior to the `return YES;` statement:
 ```objectivec
   // Now that React Native has been initialized, fire up our REPL server
