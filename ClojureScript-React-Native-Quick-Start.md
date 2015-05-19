@@ -158,21 +158,26 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
 ;; Reset js/React back as the form above loads in an different React
 (set! js/React (js/require "react-native/Libraries/react-native/react-native"))
 
+
+;; Setup some methods to help create React Native elements
+
+(defn view [opts & children]
+  (apply js/React.createElement js/React.View (clj->js opts) children))
+
+(defn text [opts & children]
+  (apply js/React.createElement js/React.Text (clj->js opts) children))
+
+
+;; Set up our Om UI
+
+(defonce app-state (atom {:text "Hello from ClojureScript!"}))
+
 (defn widget [data owner]
   (reify
     om/IRender
     (render [this]
-      (js/React.createElement js/React.View
-          #js {:style #js {:flexDirection "row",
-                           :margin 40
-                           :backgroundColor "#EEFFEE"
-                           :justifyContent "center"}}
-        (js/React.createElement js/React.Text
-            #js {:style #js {:flex 1,
-                             :justifyContent "center"}}
-            (:text data))))))
-
-(defonce app-state (atom {:text "Hello from ClojureScript!"}))
+      (view {:style {:flexDirection "row" :margin 40 :backgroundColor "cyan"}}
+        (text nil (:text data))))))
 
 (om/root widget app-state {:target 1})
 ```
