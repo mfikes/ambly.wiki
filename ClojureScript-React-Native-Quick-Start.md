@@ -269,7 +269,7 @@ The above gets you to a working REPL. But, you may want to build an app that aut
 
 To do this, first set up things so that your code can be compiled. Edit your `project.clj` and add `cljsbuild` support:
 ```clojure
-  :plugins [[lein-cljsbuild "1.0.5"]]
+  :plugins [[lein-cljsbuild "1.0.6"]]
   :cljsbuild {:builds {:dev {:source-paths ["src"]
                              :compiler {:output-to "target/out/main.js"
                                         :output-dir "target/out"
