@@ -139,7 +139,7 @@ lein new awesome-project
 
 Go into the resulting `awesome-project` directory, and edit the `project.clj` file. Change the dependencies to be:
 ```clojure
-  :dependencies [[org.clojure/clojure "1.7.0-beta3"]
+  :dependencies [[org.clojure/clojure "1.7.0-beta2"]
                  [org.clojure/clojurescript "0.0-3196"]
                  [org.omcljs/om "0.8.8"]
                  [org.omcljs/ambly "0.3.0"]]
