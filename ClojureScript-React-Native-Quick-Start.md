@@ -292,8 +292,8 @@ Now it is just a matter of having this code loaded when the app launches. If we 
 
 This is done by:
 
-1. Making use of `[NSFileManager copyItemAtPath:toPath:error]` to copy the bundle to the compiler output directory.
-2. Making use of `[ABYContextManager bootstrapWithDepsFilePath:googBasePath]`.
+1. Making use of `[NSFileManager copyItemAtPath:toPath:error:]` to copy the bundle to the compiler output directory.
+2. Making use of `[ABYContextManager bootstrapWithDepsFilePath:googBasePath:]`.
 3. Explicitly loading our "top level" ClojureScript namespace(s) (and optionally calling any `^:export`ed init methods).
 
 Replace the _Root View Initialization_ implementation in  `application:didFinishLaunchingWithOptions:` with code that will accomplish these additional goals: 
