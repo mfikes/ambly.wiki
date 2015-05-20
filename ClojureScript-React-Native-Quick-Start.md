@@ -203,7 +203,10 @@ Once the REPL starts, launch the Ambly REPL by evaluating these two forms:
 (repl/repl (ambly/repl-env))
 ```
 
-The running `AwesomeProject` app should be discovered and you can then connect to it:
+The running `AwesomeProject` app should be discovered and you can then connect to it.
+
+> Note: See [Connectivity](https://github.com/omcljs/ambly/wiki/Connectivity) for details, should any networking difficulty arise.
+
 ```
 [1] AwesomeProject on iPhone Simulator (My-MacBook-Pro)
 
