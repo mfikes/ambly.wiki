@@ -1,0 +1,24 @@
+This page describes Ambly REPL connectivity to a level of detail that is helpful for diagnosing issues that may arise in your environment.
+
+One of the first things to check if having discovery and/or connectivity problems is your OS X firewall settings. If you have it set to "Block all incoming connections" then this will prevent connectivity to apps running in the simulator and it can also affect  discovery.
+
+The Ambly REPL establishes network connections originating from your computer and going to your device or simulator. (A USB wired connection to a device is not needed for REPL interaction; once an app is installed on a device a REPL connection can be established purely via Wi-Fi.)
+
+A pair of connections is established:
+
+1. A WebDAV connection is used to mount a directory in your app's sandbox on the device or simulator. This is used as the ClojureScript compiler's output directory (`:output-dir`).
+2. A TCP connection is established supporting the evaluating ClojureScript forms entered in the REPL. Compiled JavaScript is sent across this connection to be executed within JavaScriptCore in the app, and responses, as well as any (potentially asynchronous) printed output is sent back across this TCP connection.
+
+When the Objective-C side of the REPL is started, it listens on the first available dynamic port (starting at 49152) for WebDAV with the TCP connection listening on the next subsequently numbered port. If either port is unavailable, the REPL tries the next pair until it finds a pair of ports it can listen on.
+
+The Objective-C side of the REPL advertises the non-localhost IPv4 or IPv6 address so that remote REPLs can attach. But, if you are connecting to a simulator running locally on your computer, `127.0.0.1` or `::1` will be used instead so that long-lived REPL connections can be maintained in the face of your computer's address changing (say, if using a laptop that roams from one Wi-Fi to another.)
+
+The WebDAV IP/port advertisement is made via mDNS (Bonjour) using the `_http._tcp.local.` mDNS service type. You can use `dns-sd` on your Mac to diagnose Bonjour issues. In particular `dns-sd -B _http._tcp` can be used to browse the kinds of advertisements made by Ambly, and if you do, you will see `Add` or `Rmv` events where all Ambly mDNS Instance Names start with the prefix `"Ambly "`, with the suffix being the name of the app and other distinguishing info like the name of the simulator type and computer hostname or device name.
+
+The WebDAV endpoint is mounted using OS X's built-in WebDAV client support, with the mount point appearing under `/Volumes` on your filesystem, with the mount point being prefixed by `Ambly-` and ending in a 8-nybble hexadecimal representing a hash of of the WebDAV URL. An example: `/Volumes/Ambly-B65AF28D`. Since OS X is used to connect, the mount point will also show up under the Shared section of Finder. The WebDAV endpoint is automatically unmounted by Ambly when you quit the REPL (by either typing `:cljs/quit` or hitting `Ctrl-D`).
+
+Since the WebDAV mount point is used for ClojureScript compiler output, all JavaScript output is guaranteed to be on the device (or simulator) when it needs to be loaded into JavaScriptCore. So, for example, if you evaluate `(require 'foo.core)` at the REPL, `src/foo/core.cljs` will be compiled (if needed), with the JavaScript, source mapping and other metadata being sent do the device's WebDAV mount, followed by it being loaded by the Objective-C side into JavaScriptCore. The compiler is efficient at only compiling what is needed; thus it is possible to load extremely large namespaces (or large dependency graphs if `:reload-all` is used).
+
+Any REPL S-expression evaluation results and printed output (`println`, _etc._) is muxed onto the same TCP channel. So, for example, if you have very large results being printed, this may block the ability to evaluate an expression and see its result until the printing is finished.
+
+If the app running on a simulator or device is cycled, then the Ambly REPL will need to be restarted in order to reëstablish connectivity.
