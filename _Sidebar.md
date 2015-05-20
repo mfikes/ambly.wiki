@@ -4,6 +4,7 @@
 * [[Rationale]]
 * [[Remote Compilation]]
 * [[Integrating Ambly into Your App]]
+* [[Connectivity]]
 
 ## Tooling ##
 * [[REPL in Cursive]]
