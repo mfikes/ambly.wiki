@@ -2,8 +2,8 @@
 
 ## Intro ##
 * [[Rationale]]
-* [[Remote Compilation]]
 * [[Integrating Ambly into Your App]]
+* [[Remote Compilation]]
 * [[Connectivity]]
 
 ## Tooling ##
