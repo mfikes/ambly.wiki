@@ -21,8 +21,8 @@ Go into the `AwesomeProject` directory and create a `Podfile` file with the foll
 source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
 
-pod "Ambly", "~> 0.3.0"
-pod "Bentho", "~> 0.3.0"
+pod "Ambly", "~> 0.4.0"
+pod "Bentho", "~> 0.4.0"
 ```
 
 [Bentho](https://github.com/mfikes/bentho) contains a tiny bit of code that we will use to help connect Ambly to the JavaScriptCore instance that runs in the app.
@@ -74,7 +74,7 @@ Replace this with code that sets up a root view in such a way that Ambly can acc
   [self createDirectoriesUpTo:compilerOutputDirectory];
 
   // Set up our context
-  self.contextManager = [[ABYContextManager alloc] initWithContext:[[JSContext alloc] init]
+  self.contextManager = [[ABYContextManager alloc] initWithContext:JSGlobalContextCreate(NULL)
                                            compilerOutputDirectory:compilerOutputDirectory];
   [self.contextManager setUpAmblyImportScript];
 
@@ -142,7 +142,7 @@ Go into the resulting `awesome-project` directory, and edit the `project.clj` fi
   :dependencies [[org.clojure/clojure "1.7.0-beta2"]
                  [org.clojure/clojurescript "0.0-3196"]
                  [org.omcljs/om "0.8.8"]
-                 [org.omcljs/ambly "0.3.0"]]
+                 [org.omcljs/ambly "0.4.0"]]
 ```
 
 Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and replace its contents with a simple "Hello World!"-style Om UI:
@@ -321,7 +321,7 @@ Replace the _Root View Initialization_ implementation in  `application:didFinish
   [fileManager copyItemAtPath:outPath toPath:compilerOutputDirectory.path error:nil];
   
   // Set up our context
-  self.contextManager = [[ABYContextManager alloc] initWithContext:[[JSContext alloc] init]
+  self.contextManager = [[ABYContextManager alloc] initWithContext:JSGlobalContextCreate(NULL)
                                            compilerOutputDirectory:compilerOutputDirectory];
   [self.contextManager setUpAmblyImportScript];
   
@@ -350,10 +350,11 @@ Replace the _Root View Initialization_ implementation in  `application:didFinish
   
   
   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-    [self requireAppNamespaces:self.contextManager.context];
+    JSContext* context = [JSContext contextWithJSGlobalContextRef:self.contextManager.context];
+    [self requireAppNamespaces:context];
     
     // If you had an init function, it could be called explicitly here
-    //JSValue* initFn = [self getValue:@"init" inNamespace:@"awesome-project.core" fromContext:self.contextManager.context];
+    //JSValue* initFn = [self getValue:@"init" inNamespace:@"awesome-project.core" fromContext:context];
     //NSAssert(!initFn.isUndefined, @"Could not find the app init function");
     //[initFn callWithArguments:@[]];
   });
