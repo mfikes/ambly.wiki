@@ -21,7 +21,7 @@ Go into the `AwesomeProject` directory and create a `Podfile` file with the foll
 source 'https://github.com/CocoaPods/Specs.git'
 platform :ios, '8.0'
 
-pod "Ambly", "~> 0.4.0"
+pod "Ambly", "~> 0.5.0"
 pod "Bentho", "~> 0.4.0"
 ```
 
@@ -140,9 +140,9 @@ lein new awesome-project
 Go into the resulting `awesome-project` directory, and edit the `project.clj` file. Change the dependencies to be:
 ```clojure
   :dependencies [[org.clojure/clojure "1.7.0-RC1"]
-                 [org.clojure/clojurescript "0.0-3169"]
+                 [org.clojure/clojurescript "0.0-3269"]
                  [org.omcljs/om "0.8.8"]
-                 [org.omcljs/ambly "0.4.0"]]
+                 [org.omcljs/ambly "0.5.0"]]
 ```
 
 Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and replace its contents with a simple "Hello World!"-style Om UI:
