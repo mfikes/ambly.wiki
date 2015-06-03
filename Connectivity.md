@@ -15,7 +15,14 @@ The Objective-C side of the REPL advertises the non-localhost IPv4 or IPv6 addre
 
 The WebDAV IP/port advertisement is made via mDNS (Bonjour) using the `_http._tcp.local.` mDNS service type. You can use `dns-sd` on your Mac to diagnose Bonjour issues. In particular `dns-sd -B _http._tcp` can be used to browse the kinds of advertisements made by Ambly, and if you do, you will see `Add` or `Rmv` events where all Ambly mDNS Instance Names start with the prefix `"Ambly "`, with the suffix being the name of the app and other distinguishing info like the name of the simulator type and computer hostname or device name.
 
-The WebDAV endpoint is mounted using OS X's built-in WebDAV client support, with the mount point appearing under `/Volumes` on your filesystem, with the mount point being prefixed by `Ambly-` and ending in a 8-nybble hexadecimal representing a hash of of the WebDAV URL. An example: `/Volumes/Ambly-B65AF28D`. Since OS X is used to connect, the mount point will also show up under the Shared section of Finder. The WebDAV endpoint is automatically unmounted by Ambly when you quit the REPL (by either typing `:cljs/quit` or hitting `Ctrl-D`).
+The WebDAV endpoint is mounted using the OS's WebDAV client support. For OS X the mount point appears under `/Volumes` on your filesystem, with the mount point being prefixed by `Ambly-` and ending in a 8-nybble hexadecimal representing a hash of of the WebDAV URL. An example: `/Volumes/Ambly-B65AF28D`. When OS X is used to connect, the mount point will also show up under the Shared section of Finder. The WebDAV endpoint is automatically unmounted by Ambly when you quit the REPL (by either typing `:cljs/quit` or hitting `Ctrl-D`).
+
+When files are written to the WebDAV mount, it is normal for warnings and errors to appear in the Xcode console like these:
+
+```
+[WARNING] Unknown DAV property requested "quota-available-bytes"
+[ERROR] Error while writing to socket 19: Broken pipe (32)
+```
 
 Since the WebDAV mount point is used for ClojureScript compiler output, all JavaScript output is guaranteed to be on the device (or simulator) when it needs to be loaded into JavaScriptCore. So, for example, if you evaluate `(require 'foo.core)` at the REPL, `src/foo/core.cljs` will be compiled (if needed), with the JavaScript, source mapping and other metadata being sent do the device's WebDAV mount, followed by it being loaded by the Objective-C side into JavaScriptCore. The compiler is efficient at only compiling what is needed; thus it is possible to load extremely large namespaces (or large dependency graphs if `:reload-all` is used).
 
