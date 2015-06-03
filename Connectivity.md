@@ -1,6 +1,6 @@
 This page describes Ambly REPL connectivity to a level of detail that is helpful for diagnosing issues that may arise in your environment.
 
-One of the first things to check if having discovery and/or connectivity problems is your OS X firewall settings. If you have it set to "Block all incoming connections" then this will prevent connectivity to apps running in the simulator and it can also affect  discovery.
+One of the first things to check if having discovery and/or connectivity problems is your OS's firewall settings. If you are using OS X and have it set to "Block all incoming connections" then this will prevent connectivity to apps running in the simulator and it can also affect  discovery.
 
 The Ambly REPL establishes network connections originating from your computer and going to your device or simulator. (A USB wired connection to a device is not needed for REPL interaction; once an app is installed on a device a REPL connection can be established purely via Wi-Fi.)
 
