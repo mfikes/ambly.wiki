@@ -186,7 +186,7 @@ The ClojureScript compiler doesn't yet have the support needed to consume the Co
 
 # Try It Out
 
-Run the project in Xcode on one of the simulators.
+Run the project in Xcode on one of the simulators. Make sure you see the initial screen displaying "Welcome to React Native!" in the UI.
 
 Then start up the Clojure REPL by running the following from within the `AwesomeProject/ClojureScript/awesome-project` directory:
 ```
