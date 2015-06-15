@@ -8,16 +8,16 @@ Ambly involves deployment to both CocoaPods and Clojars.
 5. Push all changes to GitHub
 6. Add a new release in GitHub.
 
-# Deployment to Clojars
-
-In the `Clojure` directory: 
-```
-lein deploy clojars
-```
-
 # Deployment to CocoaPods
 In the top-level directory:
 ```
 pod spec lint Ambly.podspec 
 pod trunk push Ambly.podspec
+```
+
+# Deployment to Clojars
+
+In the `Clojure` directory: 
+```
+lein deploy clojars
 ```
