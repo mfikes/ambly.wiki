@@ -3,7 +3,7 @@ Normally, Cursive makes use of nREPL, but doesn't support nREPL's `{:status :nee
 Thus, if you start Ambly using 
 
 ```clojure
-(repl/repl (jsc/repl-env))
+(repl/repl (ambly/repl-env))
 ```
 
 you will see
