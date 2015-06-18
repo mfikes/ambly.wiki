@@ -19,11 +19,11 @@ With Cursive 0.1.51 or later you can choose "Use clojure.main in normal JVM proc
 ```clojure
 (require
   '[cljs.repl :as repl]
-  '[ambly.repl.jsc :as jsc])
+  '[ambly.core :as ambly])
 ```
 
 ```clojure
-(repl/repl (jsc/repl-env))
+(repl/repl (ambly/repl-env))
 ```
 
 # Use Piggieback
@@ -39,10 +39,10 @@ With Piggieback, you can use nREPL (but you will not be able to control which de
 (require
   '[cljs.repl :as repl]
   '[cemerick.piggieback]
-  '[ambly.repl.jsc :as jsc])
+  '[ambly.core :as ambly])
 
 (cemerick.piggieback/cljs-repl
-  (jsc/repl-env :choose-first-discovered true))
+  (ambly/repl-env :choose-first-discovered true))
 ```
 
 The above will cause Ambly to connect to the first discovered device. (The menu that allows you to choose a device relies on the ability to call `read-line`, which isn't supported owing to the current lack of support for nREPL `{:status :need-input}`.)
