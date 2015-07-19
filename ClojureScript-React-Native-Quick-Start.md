@@ -179,7 +179,7 @@ All that remains is to add a bit of code that starts up the Ambly REPL support w
 ```objectivec
   // Now that React Native has been initialized, fire up our REPL server
   self.replServer = [[ABYServer alloc] initWithContext:self.contextManager.context
-                               compilerOutputDirectory:compilerOutputDirectory];
+                               compilerOutputDirectory:self.compilerOutputDirectory];
   [self.replServer startListening];
 ```
 
