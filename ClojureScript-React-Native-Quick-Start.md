@@ -128,7 +128,7 @@ The code above uses a couple of helper methods that you can add prior to `@end` 
 
 ### ClojureScript Initialization
 
-We add a `contentDidAppear` handler and within it set things up so that the ClojureScript compiler can write to the device's filesystem (see Ambly's [Remote Compilation](https://github.com/omcljs/ambly/wiki/Remote-Compilation) architecture)
+We add a `contentDidAppear` handler and within it set things up so that the ClojureScript compiler can write to the device's filesystem (see Ambly's [Remote Compilation](https://github.com/omcljs/ambly/wiki/Remote-Compilation) architecture). We initialize our app by calling on a ClojureScript `init` method. And finally, we trigger our UI to appear.
 
 ```objectivec
 - (void)contentDidAppear
