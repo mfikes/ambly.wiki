@@ -413,3 +413,5 @@ $COMMAND trampoline run -m clojure.main -e \
           \"src/awesome_project/core.cljs\"))
     :analyze-path \"src\"))"
 ```
+
+With this in place, changes to `core.cljs` will get reflected in the UI automatically upon save.
