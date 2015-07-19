@@ -284,7 +284,7 @@ This will cause the ClojureScript compiler to emit its JavaScript into `target/o
 
 # Try It Out
 
-Run the project in Xcode on one of the simulators. Make sure you see the initial screen displaying "Welcome to React Native!" in the UI.
+Run the project in Xcode on one of the simulators. You should see the "AwesomeProject" launch screen, briefly followed by a screen displaying "Welcome to React Native!", followed by a screen indicating "Hello from ClojureScript!"
 
 Then start up the Clojure REPL by running the following from within the `AwesomeProject/ClojureScript/awesome-project` directory:
 ```
