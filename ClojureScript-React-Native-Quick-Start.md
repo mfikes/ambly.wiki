@@ -273,6 +273,15 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
 
 The ClojureScript compiler doesn't yet have the support needed to consume the CommonJS and JSX artifacts that are used by React Native, so we instead rely on the app using the React Native packager. Owing to subtle issues with the way Om then loads, we have the code above perform a trick where we set `js/React`, load Om, and then set it back to the one being used by React Native. This odd approach will likely go away as the ClosureScript compiler gains the ability to directly consume the artifacts, but this gets us by for now.
 
+# Add ClojureScript build output to Xcode project
+
+Now build the project using: 
+```
+lein cljsbuild once dev
+```
+
+This will cause the ClojureScript compiler to emit its JavaScript into `target/out`. To bundle this output with your app, using the OS X Finder, drag the `target/out` directory into the `AwesomeProject` tree in the Xcode project navigator. You can drop it anywhere; adjacent to the existing `main.jsbundle` is fine. Make sure _Copy items if needed_ is not checked, and that _Create folder references_ is chosen.
+
 # Try It Out
 
 Run the project in Xcode on one of the simulators. Make sure you see the initial screen displaying "Welcome to React Native!" in the UI.
