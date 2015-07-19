@@ -103,7 +103,7 @@ Replace this with code that sets up a root view in such a way that Ambly can acc
 ```
 
 ## Helper Methods
-The code above uses a few helper methods that you can add prior to `@end` in the `AppDelegate` implementation:
+The code will use a few helper methods that you can add prior to `@end` in the `AppDelegate` implementation:
 ```objectivec
 - (NSURL *)privateDocumentsDirectory
 {
