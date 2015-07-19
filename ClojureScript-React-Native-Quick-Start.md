@@ -197,7 +197,7 @@ We add a `contentDidAppear` handler to `AppDelegate.m` and within it set things 
 
 ```
 
-Additionally, you need to revise AppDelegate.h to indicate that AppDelegate satisfies the NSFileManagerDelegate protocol (just add it after UIApplicationDelegate).
+Additionally, you need to revise AppDelegate.h to indicate that AppDelegate satisfies the `NSFileManagerDelegate` protocol (just add it after UIApplicationDelegate).
 
 ### REPL Server Startup
 
