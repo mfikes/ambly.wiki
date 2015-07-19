@@ -76,7 +76,7 @@ Replace this with code that sets up a root view in such a way that Ambly can acc
 
   // Set up our context
   self.contextManager = [[ABYContextManager alloc] initWithContext:JSGlobalContextCreate(NULL)
-                                           compilerOutputDirectory:compilerOutputDirectory];
+                                           compilerOutputDirectory:self.compilerOutputDirectory];
 
   // Inject our context into the BTHContextExecutor
   [BTHContextExecutor setContext:self.contextManager.context];
