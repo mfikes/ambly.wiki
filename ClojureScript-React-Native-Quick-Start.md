@@ -175,7 +175,7 @@ Additionally, you need to revise AppDelegate.h to indicate that AppDelegate sati
 
 ## REPL Server Startup
 
-All that remains is to add a bit of code that starts up the Ambly REPL support when the app launches. Add this code to the end of `application:didFinishLaunchingWithOptions:`, prior to the `return YES;` statement:
+All that remains is to add a bit of code that starts up the Ambly REPL support when the app launches. Add this code to the end of `contentDidAppear` above:
 ```objectivec
   // Now that React Native has been initialized, fire up our REPL server
   self.replServer = [[ABYServer alloc] initWithContext:self.contextManager.context
