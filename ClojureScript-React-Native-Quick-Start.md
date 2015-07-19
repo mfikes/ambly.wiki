@@ -11,6 +11,8 @@ react-native init AwesomeProject
 ```
 as described at React Native [Getting Started](http://facebook.github.io/react-native/docs/getting-started.html), but don't yet start Xcode or edit any files.
 
+> There is a breaking change or two with 0.7.0, so for now edit the top-level `package.json` to specify `"^0.6.0"`, and then run `npm install`
+
 # Configure Ambly Dependencies
 
 Next, we will set things up so that the [Ambly](https://github.com/omcljs/ambly) iOS ClojureScript REPL can be used for development with this project. To do this, we will use [CocoaPods](https://cocoapods.org).
