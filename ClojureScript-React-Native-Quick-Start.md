@@ -384,6 +384,34 @@ $COMMAND trampoline run -m clojure.main -e \
 (repl/repl (ambly/repl-env) :analyze-path \"src\")"
 ```
 
+# Fake Figwheel Hot Loading
+
+You can use the `:reload` option to `require` to reload changes to your code. While Ambly doesn't support Figwheel, it is possible to simulate the aspect of automatic reloading whenever changes to your code are made. This is described [in this blog post](http://blog.fikesfarm.com/posts/2015-05-30-poor-mans-figwheel-for-ambly.html) and can be achieved with a revised start script:
+
+```
+#!/bin/bash
+
+type lein >/dev/null 2>&1 || { echo >&2 "I require lein but it's not installed.  Aborting."; exit 1; }
+
+if hash rlwrap 2>/dev/null; then
+    COMMAND="rlwrap lein"
+else
+    COMMAND="lein"
+fi
+
+$COMMAND trampoline run -m clojure.main -e \
+"(require '[cljs.repl :as repl])
+(require '[ambly.core :as ambly])
+(let [repl-env (ambly.core/repl-env)] 
+  (cljs.repl/repl repl-env 
+    :watch \"src\" 
+    :watch-fn 
+      (fn [] 
+        (cljs.repl/load-file repl-env 
+          \"src/awesome_project/core.cljs\"))
+    :analyze-path \"src\"))"
+```
+
 # Standalone App Startup
 
 The above gets you to a working REPL. But, you may want to build an app that automatically runs your ClojureScript code upon launch.
