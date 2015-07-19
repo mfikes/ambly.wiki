@@ -256,7 +256,10 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
       (view {:style {:flexDirection "row" :margin 40 :backgroundColor "cyan"}}
         (text nil (:text data))))))
 
-(om/root widget app-state {:target 1})
+(defn ^:export init []
+  (om/root widget app-state {:target 1})
+  ((fn render []
+     (.requestAnimationFrame js/window render))))
 ```
 
 The ClojureScript compiler doesn't yet have the support needed to consume the CommonJS and JSX artifacts that are used by React Native, so we instead rely on the app using the React Native packager. Owing to subtle issues with the way Om then loads, we have the code above perform a trick where we set `js/React`, load Om, and then set it back to the one being used by React Native. This odd approach will likely go away as the ClosureScript compiler gains the ability to directly consume the artifacts, but this gets us by for now.
