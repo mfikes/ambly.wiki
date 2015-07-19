@@ -48,6 +48,7 @@ ${inherited}
 
 Now, we want to modify the `AppDelegate` so that it sets things up for Ambly when the app launches. Prior to `@implementation AppDelegate`, add the following:
 ```objectivec
+#import "RCTEventDispatcher.h"
 #import "ABYServer.h"
 #import "ABYContextManager.h"
 #import "BTHContextExecutor.h"
@@ -56,6 +57,7 @@ Now, we want to modify the `AppDelegate` so that it sets things up for Ambly whe
 
 @property (strong, nonatomic) ABYServer* replServer;
 @property (strong, nonatomic) ABYContextManager* contextManager;
+@property (strong, nonatomic) NSURL* compilerOutputDirectory;
 
 @end
 ```
