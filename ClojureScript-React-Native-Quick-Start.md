@@ -286,6 +286,24 @@ This will cause the ClojureScript compiler to emit its JavaScript into `target/o
 
 Run the project in Xcode on one of the simulators. You should see the "AwesomeProject" launch screen, briefly followed by a screen displaying "Welcome to React Native!", followed by a screen indicating "Hello from ClojureScript!"
 
+The intermediary "Welcome to React Native!" screen exists because of the [state of ClojureScript's support](http://blog.fikesfarm.com/posts/2015-07-06-clojurescript-with-react-native.html). We are using the React Native packager, replacing the root app with our own. In the future we will be able to eliminate this completely. 
+
+But for now, edit the top-level `index.ios.js` file so that, while this interim view is created, it just looks like a temporary white screen:
+
+```javascript
+var AwesomeProject = React.createClass({
+  render: function() {
+    return (
+      <View/>
+    );
+  }
+});
+```
+
+You can also delete the styles while in there; they won't be used.
+
+With this, restart your app in Xcode, and from the user's perspective you should see it transition from the launch image to your ClojureScript app.
+
 Then start up the Clojure REPL by running the following from within the `AwesomeProject/ClojureScript/awesome-project` directory:
 ```
 lein repl
