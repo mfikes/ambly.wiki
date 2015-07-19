@@ -69,7 +69,7 @@ Within `application:didFinishLaunchingWithOptions:` find the lines that set up t
                                                       moduleName:@"AwesomeProject"
                                                    launchOptions:launchOptions];
 ```
-Replace this with code that sets up a root view in such a way that Ambly can access the JavaScriptCore instance and so that the ClojureScript compiler can write to the device's filesystem (see Ambly's [Remote Compilation](https://github.com/omcljs/ambly/wiki/Remote-Compilation) architecture):
+Replace this with code that sets up a root view in such a way that Ambly can access the JavaScriptCore instance:
 ```objectivec
   // Set up the ClojureScript compiler output directory
   self.compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
@@ -124,6 +124,51 @@ The code above uses a couple of helper methods that you can add prior to `@end` 
         }
     }
 }
+```
+
+### ClojureScript Initialization
+
+We add a `contentDidAppear` handler and within it set things up so that the ClojureScript compiler can write to the device's filesystem (see Ambly's [Remote Compilation](https://github.com/omcljs/ambly/wiki/Remote-Compilation) architecture)
+
+```objectivec
+- (void)contentDidAppear
+{
+  // Ensure private documents directory exists
+  [self createDirectoriesUpTo:[self privateDocumentsDirectory]];
+  
+  // Copy resources from bundle "out" to compilerOutputDirectory
+  
+  NSFileManager* fileManager = [NSFileManager defaultManager];
+  fileManager.delegate = self;
+  
+  // First blow away old compiler output directory
+  [fileManager removeItemAtPath:self.compilerOutputDirectory.path error:nil];
+  
+  // Copy files from bundle to compiler output driectory
+  NSString *outPath = [[NSBundle mainBundle] pathForResource:@"out" ofType:nil];
+  [fileManager copyItemAtPath:outPath toPath:self.compilerOutputDirectory.path error:nil];
+  
+  [self.contextManager setUpAmblyImportScript];
+  
+  NSString* mainJsFilePath = [[self.compilerOutputDirectory URLByAppendingPathComponent:@"main" isDirectory:NO] URLByAppendingPathExtension:@"js"].path;
+  
+  NSURL* googDirectory = [self.compilerOutputDirectory URLByAppendingPathComponent:@"goog"];
+  
+  [self.contextManager bootstrapWithDepsFilePath:mainJsFilePath
+                                    googBasePath:[[googDirectory URLByAppendingPathComponent:@"base" isDirectory:NO] URLByAppendingPathExtension:@"js"].path];
+  
+  JSContext* context = [JSContext contextWithJSGlobalContextRef:self.contextManager.context];
+  [self requireAppNamespaces:context];
+  
+  JSValue* initFn = [self getValue:@"init" inNamespace:@"awesome-project.core" fromContext:context];
+  NSAssert(!initFn.isUndefined, @"Could not find the app init function");
+  [initFn callWithArguments:@[]];
+  
+  // Send a nonsense UI event to cause React Native to load our Om UI
+  RCTRootView* rootView = (RCTRootView*)self.window.rootViewController.view;
+  [rootView.bridge.modules[@"RCTEventDispatcher"] sendInputEventWithName:@"" body:@{@"target": @1}];
+}
+
 ```
 
 ## REPL Server Startup
