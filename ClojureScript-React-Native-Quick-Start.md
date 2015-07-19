@@ -224,6 +224,15 @@ Go into the resulting `awesome-project` directory, and edit the `project.clj` fi
                  [org.omcljs/ambly "0.6.0"]]
 ```
 
+Also add `cljsbuild` support:
+```clojure
+  :plugins [[lein-cljsbuild "1.0.6"]]
+  :cljsbuild {:builds {:dev {:source-paths ["src"]
+                             :compiler {:output-to "target/out/main.js"
+                                        :output-dir "target/out"
+                                        :optimizations :none}}}}
+```
+
 Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and replace its contents with a simple "Hello World!"-style Om UI:
 ```clojure
 ;; Need to set js/React first so that Om can load
