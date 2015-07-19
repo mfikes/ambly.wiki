@@ -265,8 +265,9 @@ Rename `src/awesome_project/core.clj` to be `src/awesome_project/core.cljs` and 
       (view {:style {:flexDirection "row" :margin 40 :backgroundColor "cyan"}}
         (text nil (:text data))))))
 
-(defn ^:export init []
-  (om/root widget app-state {:target 1})
+(om/root widget app-state {:target 1})
+
+(defn ^:export init []  
   ((fn render []
      (.requestAnimationFrame js/window render))))
 ```
