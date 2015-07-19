@@ -304,7 +304,9 @@ You can also delete the styles while in there; they won't be used.
 
 With this, restart your app in Xcode, and from the user's perspective you should see it transition from the launch image to your ClojureScript app.
 
-Then start up the Clojure REPL by running the following from within the `AwesomeProject/ClojureScript/awesome-project` directory:
+# REPL Interaction
+
+Start up the Clojure REPL by running the following from within the `AwesomeProject/ClojureScript/awesome-project` directory:
 ```
 lein repl
 ```
@@ -316,7 +318,7 @@ Once the REPL starts, launch the Ambly REPL by evaluating these two forms:
 ```
 
 ```
-(repl/repl (ambly/repl-env))
+(repl/repl (ambly/repl-env) :analyze-path "src")
 ```
 
 The running `AwesomeProject` app should be discovered and you can then connect to it.
