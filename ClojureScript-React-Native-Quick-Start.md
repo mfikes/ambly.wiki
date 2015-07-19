@@ -11,7 +11,7 @@ react-native init AwesomeProject
 ```
 as described at React Native [Getting Started](http://facebook.github.io/react-native/docs/getting-started.html), but don't yet start Xcode or edit any files.
 
-> There is a breaking change or two with 0.7.0, so for now edit the top-level `package.json` to specify `"^0.6.0"`, and then run `npm install`
+> There is a breaking change or two with the latest release, so for now edit the top-level `package.json` to specify `"^0.6.0"`, and then run `npm install`
 
 # Configure Ambly Dependencies
 
