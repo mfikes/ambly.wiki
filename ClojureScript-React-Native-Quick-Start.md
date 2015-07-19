@@ -321,6 +321,8 @@ Once the REPL starts, launch the Ambly REPL by evaluating these two forms:
 (repl/repl (ambly/repl-env) :analyze-path "src")
 ```
 
+You may bee curious about the `:analyze-path` REPL option being passed above, it is documented [here](https://github.com/clojure/clojurescript/wiki/REPL-options#analyze-path) and some exposition on it is [here](http://blog.fikesfarm.com/posts/2015-06-10-analyze-path-ftw.html).
+
 The running `AwesomeProject` app should be discovered and you can then connect to it.
 
 > Note: See [Connectivity](https://github.com/omcljs/ambly/wiki/Connectivity) for details, should any networking difficulty arise.
@@ -339,17 +341,9 @@ cljs.user=>
 
 ```
 
-> **Note**: In order to work around an issue which requires you to
-> click within the simulator in order to have the view hierarchy
-> rendered in order to reflect changes, execute the following form:
-> ```clojure
-> ((fn render []
->   (.requestAnimationFrame js/window render)))
-> ```
-
-Then load the `awesome-project.core` namespace:
+Then go into the `awesome-project.core` namespace:
 ```clojure
-(require 'awesome-project.core)
+(in-ns 'awesome-project.core)
 ```
 
 If you now click in the simulator you should see "Hello from ClojureScript!"
@@ -357,7 +351,7 @@ If you now click in the simulator you should see "Hello from ClojureScript!"
 You can then update the `app-state` atom to display a different string:
 
 ```clojure
-(swap! awesome-project.core/app-state assoc :text "Hello again!")
+(swap! app-state assoc :text "Hello again!")
 ```
 
 Update the rendering code in `core.cljs` (say, revise the `:backgroundColor` of the top-level View element), and then save the file and dynamically reload it:
