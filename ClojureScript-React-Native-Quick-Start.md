@@ -72,13 +72,11 @@ Within `application:didFinishLaunchingWithOptions:` find the lines that set up t
 Replace this with code that sets up a root view in such a way that Ambly can access the JavaScriptCore instance and so that the ClojureScript compiler can write to the device's filesystem (see Ambly's [Remote Compilation](https://github.com/omcljs/ambly/wiki/Remote-Compilation) architecture):
 ```objectivec
   // Set up the ClojureScript compiler output directory
-  NSURL* compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
-  [self createDirectoriesUpTo:compilerOutputDirectory];
+  self.compilerOutputDirectory = [[self privateDocumentsDirectory] URLByAppendingPathComponent:@"cljs-out"];
 
   // Set up our context
   self.contextManager = [[ABYContextManager alloc] initWithContext:JSGlobalContextCreate(NULL)
                                            compilerOutputDirectory:compilerOutputDirectory];
-  [self.contextManager setUpAmblyImportScript];
 
   // Inject our context into the BTHContextExecutor
   [BTHContextExecutor setContext:self.contextManager.context];
@@ -94,6 +92,12 @@ Replace this with code that sets up a root view in such a way that Ambly can acc
   // Set up a root view using the bridge defined above
   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge
                                                    moduleName:@"AwesomeProject"];
+
+  // Set up to be notified when the React Native UI is up
+  [[NSNotificationCenter defaultCenter] addObserver:self
+                                           selector:@selector(contentDidAppear)
+                                               name:RCTContentDidAppearNotification
+                                             object:rootView];
 ```
 
 ## Helper Methods
