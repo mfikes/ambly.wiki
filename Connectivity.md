@@ -29,3 +29,27 @@ Since the WebDAV mount point is used for ClojureScript compiler output, all Java
 Any REPL S-expression evaluation results and printed output (`println`, _etc._) is muxed onto the same TCP channel. So, for example, if you have very large results being printed, this may block the ability to evaluate an expression and see its result until the printing is finished.
 
 If the app running on a simulator or device is cycled, then the Ambly REPL will need to be restarted in order to reëstablish connectivity.
+
+### Manually testing WebDAV mount on OS X
+
+If you get an error like `Unable to mount WebDAV at http://127.0.0.1:49155` try the following, replacing the URL in the example below.
+
+```
+mkdir /Volumes/TestAmbly
+mount_webdav http://127.0.0.1:49155 /Volumes/TestAmbly
+```
+
+This will cause OS X to mount the WebDAV mount point just like Ambly would do, but you'll have an opportunity to see if any errors are emitted by the `mount_webdav` command. If it succeeds try 
+
+```
+cd /Volumes/TestAmbly
+ls
+```
+
+You should see `ambly_repl_deps.js` and other directories like `cljs`, `goog`, _etc._
+
+When done you can issue
+
+```
+umount /Volumes/TestAmbly/
+```
