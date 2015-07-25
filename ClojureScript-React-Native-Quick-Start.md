@@ -1,5 +1,3 @@
-> React Native 0.8.0 was released and this somehow is causing the instructions below to break. We are working on it.
-
 # Overview
 
 This tutorial will guide you through setting up a new React Native iOS project and configuring it so that you can use ClojureScript with Om for implementation.
@@ -13,7 +11,15 @@ react-native init AwesomeProject
 ```
 as described at React Native [Getting Started](http://facebook.github.io/react-native/docs/getting-started.html), but don't yet start Xcode or edit any files.
 
-> There is a breaking change or two with the latest release, so for now edit the top-level `package.json` to specify `"^0.6.0"`, and then run `npm install`
+# Pin to 0.6.0
+
+There is a breaking change or two with the latest releases. These instructions are updated to accommodate them, a workaround involves these steps:
+
+1. Edit the top-level `package.json` to specify `"^0.6.0"`
+2. Create an `npm-shrinkwrap.json` file in the same directory with [these contents](https://gist.github.com/mfikes/23f4e652fdee6b7b934d)
+3. Run `npm install`
+4. Run `react-native bundle --minify`
+5. Later on, when the Xcode project has been set up, modify `AppDelegate.m` to load from the minified bundle rather than from the React Packager.
 
 # Configure Ambly Dependencies
 
