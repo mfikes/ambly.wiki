@@ -1,3 +1,5 @@
+> React Native 0.8.0 was released and this somehow is causing the instructions below to break. We are working on it.
+
 # Overview
 
 This tutorial will guide you through setting up a new React Native iOS project and configuring it so that you can use ClojureScript with Om for implementation.
