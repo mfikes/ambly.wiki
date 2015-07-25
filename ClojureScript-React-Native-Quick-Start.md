@@ -13,7 +13,7 @@ as described at React Native [Getting Started](http://facebook.github.io/react-n
 
 # Pin to 0.6.0
 
-There is a breaking change or two with the latest releases. These instructions are updated to accommodate them, a workaround involves these steps:
+There is a breaking change or two with the latest releases. Until these instructions are updated to accommodate them, a workaround involves these steps:
 
 1. Edit the top-level `package.json` to specify `"^0.6.0"`
 2. Create an `npm-shrinkwrap.json` file in the same directory with [these contents](https://gist.github.com/mfikes/23f4e652fdee6b7b934d)
