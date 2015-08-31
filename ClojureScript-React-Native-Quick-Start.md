@@ -4,6 +4,8 @@ This tutorial will guide you through setting up a new React Native iOS project a
 
 Given the nascent state of the libraries and tooling, this tutorial hopefully helps you develop and understanding of the rational behind the approach, which is still evolving. 
 
+> If you'd like to quickly set up a new project without manually going through the steps below, check out [Natal](https://github.com/dmotz/natal) by [Dan Motzenbecker](https://github.com/dmotz). With Natal installed, getting things up and running is as simple as `natal AwesomeProject`.
+
 # Create Project
 
 Set up a top-level directory which will contain the React Native project as well as the ClojureScript project.
