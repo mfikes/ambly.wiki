@@ -461,8 +461,6 @@ Then go into the `awesome-project.core` namespace:
 (in-ns 'awesome-project.core)
 ```
 
-If you now click in the simulator you should see "Hello from ClojureScript!"
-
 You can then update the `app-state` atom to display a different string:
 
 ```clojure
