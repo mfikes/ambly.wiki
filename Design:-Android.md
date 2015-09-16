@@ -32,9 +32,9 @@ Use a WebView? http://developer.android.com/guide/webapps/webview.html
 Should just work.
 
 ## Linux
-Ubuntu has `mount.davfs`, but permissions need to be sorted. (I manually mounted iOS and authenticated as "Guest" to make it work.) jmDNS verified as working. 
 
-<img src="https://pbs.twimg.com/media/CDo4acQWEAA0SPn.png"/>
+Working: http://blog.fikesfarm.com/posts/2015-05-29-extending-ambly-to-windows-and-linux.html
 
 ## Windows
-TBD. Assuming WebDAV client also exists for Windows.
+
+Working: http://blog.fikesfarm.com/posts/2015-05-29-extending-ambly-to-windows-and-linux.html
