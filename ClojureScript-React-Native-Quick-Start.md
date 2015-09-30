@@ -192,7 +192,8 @@ RCT_EXPORT_MODULE()
   
   // Set up a root view using the bridge defined above
   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge
-                                                   moduleName:@"AwesomeProject"];
+                                                   moduleName:@"AwesomeProject"
+                                            initialProperties:nil];
   
   // Set up to be notified when the React Native UI is up
   [[NSNotificationCenter defaultCenter] addObserver:self
