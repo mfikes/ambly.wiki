@@ -17,6 +17,8 @@ The WebDAV IP/port advertisement is made via mDNS (Bonjour) using the `_http._tc
 
 The WebDAV endpoint is mounted using the OS's WebDAV client support. For OS X the mount point appears under `/Volumes` on your filesystem, with the mount point being prefixed by `Ambly-` and ending in a 8-nybble hexadecimal representing a hash of of the WebDAV URL. An example: `/Volumes/Ambly-B65AF28D`. When OS X is used to connect, the mount point will also show up under the Shared section of Finder. The WebDAV endpoint is automatically unmounted by Ambly when you quit the REPL (by either typing `:cljs/quit` or hitting `Ctrl-D`).
 
+If you encounter problems with Ambly mounting the webdav mount point, see the section at the end of this page for troubleshooting tips.
+
 When files are written to the WebDAV mount, it is normal for warnings and errors to appear in the Xcode console like these:
 
 ```
@@ -53,3 +55,5 @@ When done you can issue
 ```
 umount /Volumes/TestAmbly/
 ```
+
+Sometimes, OS X will get into a state where the mount point that Ambly attempts to use is stale or misbehaves, preventing Ambly from using `mount_webdav` to establish a mount. (You can confirm this by attempting to manually mount the same point.) If this occurs, one way to fix things is to use `sudo` and remove the problematic mount point. And for really problematic mount point issues, a reboot along with manually clearing stale mount points can get things back in working order.
