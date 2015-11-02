@@ -15,6 +15,8 @@ The Objective-C side of the REPL advertises the non-localhost IPv4 or IPv6 addre
 
 The WebDAV IP/port advertisement is made via mDNS (Bonjour) using the `_http._tcp.local.` mDNS service type. You can use `dns-sd` on a Mac to diagnose Bonjour issues. In particular `dns-sd -B _http._tcp` can be used to browse the kinds of advertisements made by Ambly, and if you do, you will see `Add` or `Rmv` events where all Ambly mDNS Instance Names start with the prefix `"Ambly "`, with the suffix being the name of the app and other distinguishing info like the name of the simulator type and computer hostname or device name.
 
+Note that, with OS X 10.10 up to 10.10.3, a problematic `discoveryd` process was included, which could cause mDNS issues. This was rectified by eliminating it with 10.10.4. 
+
 The WebDAV endpoint is mounted using the OS's WebDAV client support. For OS X the mount point appears under `/Volumes` on your filesystem, with the mount point being prefixed by `Ambly-` and ending in a 8-nybble hexadecimal representing a hash of of the WebDAV URL. An example: `/Volumes/Ambly-B65AF28D`. When OS X is used to connect, the mount point will also show up under the Shared section of Finder. The WebDAV endpoint is automatically unmounted by Ambly when you quit the REPL (by either typing `:cljs/quit` or hitting `Ctrl-D`).
 
 If you encounter problems with Ambly mounting the webdav mount point, see the section at the end of this page for troubleshooting tips.
