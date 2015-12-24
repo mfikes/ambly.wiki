@@ -14,7 +14,7 @@ Here are some of the more important ones to be aware of:
 
 ## Using
 
-The Demo App in `ObjectiveC/Ambly Demo` has been updated to include a tvOS target. You should be able to use this to establish a REPL into the Apple TV simulator and also into actual Apple TV hardware. This demo app does nothing more than run JavaScriptCore within the app and provide the hooks needed to establish a REPL connection. In particular it doesn't create any UI.
+The Demo App in `ObjectiveC/Ambly Demo` has been updated to include a tvOS target. You should be able to use this to establish a REPL into the Apple TV simulator and also into actual Apple TV hardware. This demo app does nothing more than run JavaScriptCore within the app, initialize the ClojureScript runtime, and provide the hooks needed to establish a REPL connection. In particular it doesn't create any UI.
 
 To create your own UI, you could consider using Ejecta, as Ethan Sherbondy has done in this demo: 
 
