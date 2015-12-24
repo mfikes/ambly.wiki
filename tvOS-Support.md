@@ -18,6 +18,6 @@ The Demo App in `ObjectiveC/Ambly Demo` has been updated to include a tvOS targe
 
 To create your own UI, you could consider using Ejecta, as Ethan Sherbondy has done in this demo: 
 
-[![tvOS Demo](http://img.youtube.com/vi/eaWy5mliO38/0.jpg)](http://www.youtube.com/watch?v= eaWy5mliO38 "Amboy CLJS running on Apple TV")
+[![tvOS Demo](http://img.youtube.com/vi/eaWy5mliO38/0.jpg)](https://www.youtube.com/watch?v=eaWy5mliO38 "Ambly CLJS running on Apple TV")
 
 Presumably `JSExport` works, allowing approaches akin to the one used in [Goby](https://github.com/mfikes/goby) to establish communication between the ClojureScript and native sides of an app. This stuff is so new, it'll take early adopters to venture forth into creating stuff for this platform.
