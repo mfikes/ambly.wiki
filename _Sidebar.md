@@ -13,7 +13,7 @@
 * [[ClojureScript React Native Quick Start]]
 
 ## tvOS / Apple TV ##
-* [[tvOS-Support]]
+* [[tvOS Support]]
 
 ## Android ##
 * [[Design: Android]]
