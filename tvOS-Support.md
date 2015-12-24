@@ -1,4 +1,4 @@
-## twos Branch
+## tvos Branch
 
 Support for tvOS is currently in the `tvos` branch. Once we have ironed out any issues, this branch will be merged in to master. For now, just clone this branch in order to mess with this new feature.
 
