@@ -9,9 +9,6 @@
 ## Tooling ##
 * [[REPL in Cursive]]
 
-## React Native ##
-* [[ClojureScript React Native Quick Start]]
-
 ## tvOS / Apple TV ##
 * [[tvOS Support]]
 
