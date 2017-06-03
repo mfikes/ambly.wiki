@@ -1,1 +1,0 @@
-[cljsrn.org](http://cljsrn.org) aggregates info about using ClojureScript with React Native.
